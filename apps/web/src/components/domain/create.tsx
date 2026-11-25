@@ -119,13 +119,14 @@ export function NewJobSheet({ open, onClose }: { open: boolean; onClose: () => v
             <Select
               value={source}
               onChange={(e) => setSource(e.target.value)}
+              // Values are the job_source enum verbatim.
               options={[
                 { value: 'job_board', label: 'Job board' },
+                { value: 'linkedin', label: 'LinkedIn' },
+                { value: 'upwork', label: 'Upwork' },
                 { value: 'referral', label: 'Referral' },
                 { value: 'inbound', label: 'Inbound' },
-                { value: 'outbound', label: 'Outbound' },
-                { value: 'agency', label: 'Agency' },
-                { value: 'network', label: 'Network' },
+                { value: 'other', label: 'Other' },
               ]}
             />
           </Field>
@@ -179,16 +180,21 @@ export function LogTimeSheet({ open, onClose }: { open: boolean; onClose: () => 
   const invalidate = useInvalidate(['planner']);
 
   const create = useMutation({
-    mutationFn: () =>
-      api.post<TimeBlock>(`${API_ROUTES.planner}/blocks`, {
+    mutationFn: () => {
+      // The API takes an absolute start and end, not a date plus a duration.
+      // Built from the local date and time the user picked, so a block at
+      // 09:00 means 09:00 where they are.
+      const start = new Date(`${onDate}T${startsAt}:00`);
+      const end = new Date(start.getTime() + minutes * 60_000);
+      return api.post<TimeBlock>(`${API_ROUTES.planner}/blocks`, {
         title,
         category,
-        onDate,
-        startsAt,
-        minutes,
+        startsAt: start.toISOString(),
+        endsAt: end.toISOString(),
         billable,
         status: 'planned',
-      }),
+      });
+    },
     onSuccess: () => {
       invalidate();
       setTitle('');
@@ -268,7 +274,7 @@ export function LogTimeSheet({ open, onClose }: { open: boolean; onClose: () => 
 export function NewTaskSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState<string>(PLANNER_CATEGORIES[0]?.id ?? 'job_hunt');
-  const [priority, setPriority] = useState('medium');
+  const [priority, setPriority] = useState('normal');
   const [dueOn, setDueOn] = useState('');
   const invalidate = useInvalidate(['planner']);
 
@@ -321,10 +327,12 @@ export function NewTaskSheet({ open, onClose }: { open: boolean; onClose: () => 
             <Select
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
+              // Values are the task_priority enum verbatim.
               options={[
                 { value: 'low', label: 'Low' },
-                { value: 'medium', label: 'Medium' },
+                { value: 'normal', label: 'Normal' },
                 { value: 'high', label: 'High' },
+                { value: 'urgent', label: 'Urgent' },
               ]}
             />
           </Field>

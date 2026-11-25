@@ -162,7 +162,8 @@ plannerRouter.post(
     const { rows } = await query<TimeBlock>(
       `INSERT INTO time_blocks
          (user_id, title, category, status, starts_at, ends_at, billable, job_id, client_id, note)
-       VALUES ($1,$2,$3,COALESCE($4,'planned'),$5,$6,COALESCE($7,FALSE),$8,$9,$10)
+       VALUES ($1,$2,$3::planner_category,COALESCE($4::block_status,'planned'),$5,$6,
+               COALESCE($7,FALSE),$8,$9,$10)
        RETURNING ${BLOCK_SELECT}`,
       [
         req.userId,
@@ -240,7 +241,8 @@ plannerRouter.post(
     const b = body(req, TaskCreate);
     const { rows } = await query<Task>(
       `INSERT INTO tasks (user_id, title, category, done, priority, due_on, job_id, estimate_minutes)
-       VALUES ($1,$2,COALESCE($3,'job_hunt'),COALESCE($4,FALSE),COALESCE($5,'normal'),$6,$7,$8)
+       VALUES ($1,$2,COALESCE($3::planner_category,'job_hunt'),COALESCE($4,FALSE),
+               COALESCE($5::task_priority,'normal'),$6,$7,$8)
        RETURNING ${TASK_SELECT}`,
       [
         req.userId,

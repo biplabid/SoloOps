@@ -135,7 +135,7 @@ export function Finance() {
             title="Remittance flow"
             action={
               <Link
-                to="/finance/tax"
+                to="/tax"
                 className="font-label-ui text-label-ui uppercase tracking-wide text-primary px-space-xs py-1 rounded-lg hover:bg-primary-fixed transition-colors"
               >
                 Tax vault

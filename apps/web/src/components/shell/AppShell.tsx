@@ -86,17 +86,46 @@ function QuickAdd() {
  * sidebar from the `md` breakpoint up, and the five-workflow bottom tab bar on
  * mobile. Both navigations render the same NAV_ITEMS so they cannot drift.
  */
+/**
+ * Remembers the rail's collapsed state across reloads. A nav that silently
+ * re-expands on every visit is worse than one that never collapses.
+ */
+const COLLAPSE_KEY = 'soloops.nav.collapsed';
+
+function useCollapsed(): [boolean, (next: boolean) => void] {
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem(COLLAPSE_KEY) === '1';
+    } catch {
+      // Private mode or blocked site data: default to expanded.
+      return false;
+    }
+  });
+  return [
+    collapsed,
+    (next: boolean) => {
+      setCollapsed(next);
+      try {
+        localStorage.setItem(COLLAPSE_KEY, next ? '1' : '0');
+      } catch {
+        /* nothing to do; the choice just will not persist */
+      }
+    },
+  ];
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
+  const [collapsed, setCollapsed] = useCollapsed();
   const active = [...NAV_ITEMS]
     .sort((a, b) => b.path.length - a.path.length)
     .find((item) => (item.path === '/' ? pathname === '/' : pathname.startsWith(item.path)));
 
   return (
     <div className="min-h-dvh bg-surface">
-      <SideNav />
+      <SideNav collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
 
-      <div className="md:pl-60 flex flex-col min-h-dvh">
+      <div className={cx('flex flex-col min-h-dvh', collapsed ? 'md:pl-16' : 'md:pl-60')}>
         <header className="sticky top-0 z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-card">
           <div className="h-16 px-margin flex items-center justify-between gap-space-sm">
             <div className="flex items-center gap-space-sm min-w-0">
@@ -141,17 +170,29 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 }
 
-function SideNav() {
+function SideNav({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
   return (
     <nav
       aria-label="Primary"
-      className="hidden md:flex fixed left-0 top-0 bottom-0 w-60 flex-col bg-slate-dark z-50"
+      className={cx(
+        'hidden md:flex fixed left-0 top-0 bottom-0 flex-col bg-slate-dark z-50 transition-[width] duration-200',
+        collapsed ? 'w-16' : 'w-60',
+      )}
     >
-      <div className="h-16 flex items-center gap-space-sm px-space-lg shrink-0">
-        <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-container text-on-primary">
+      <div
+        className={cx(
+          'h-16 flex items-center gap-space-sm shrink-0',
+          collapsed ? 'px-space-sm justify-center' : 'px-space-lg',
+        )}
+      >
+        <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-container text-on-primary shrink-0">
           <Icon name="bolt" size={18} />
         </div>
-        <span className="font-headline-md text-headline-md text-white tracking-tight">SoloOps</span>
+        {!collapsed ? (
+          <span className="font-headline-md text-headline-md text-white tracking-tight">
+            SoloOps
+          </span>
+        ) : null}
       </div>
 
       <div className="flex-1 px-space-sm py-space-sm space-y-0.5 overflow-y-auto no-scrollbar">
@@ -160,9 +201,13 @@ function SideNav() {
             key={item.id}
             to={item.path}
             end={item.path === '/'}
+            // The label is the accessible name when it is visible; when the
+            // rail is collapsed the title attribute carries it instead.
+            title={collapsed ? item.subtitle : undefined}
             className={({ isActive }) =>
               cx(
-                'flex items-center gap-space-sm px-space-sm py-2 rounded-lg transition-colors',
+                'flex items-center gap-space-sm py-2 rounded-lg transition-colors',
+                collapsed ? 'px-0 justify-center' : 'px-space-sm',
                 'font-body-md text-body-md',
                 isActive
                   ? 'bg-white/10 text-white font-semibold'
@@ -171,15 +216,31 @@ function SideNav() {
             }
           >
             <Icon name={item.icon} size={18} />
-            <span className="truncate">{item.label}</span>
+            {!collapsed ? <span className="truncate">{item.label}</span> : null}
+            {collapsed ? <span className="sr-only">{item.label}</span> : null}
           </NavLink>
         ))}
       </div>
 
-      <div className="px-space-lg py-space-md shrink-0">
-        <p className="font-label-mono-xs text-label-mono-xs text-white/40">
-          Independent operator desk
-        </p>
+      <div className={cx('py-space-md shrink-0', collapsed ? 'px-space-sm' : 'px-space-lg')}>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={!collapsed}
+          aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'}
+          className={cx(
+            'flex w-full items-center gap-space-sm rounded-lg py-2 text-white/60 transition-colors hover:bg-white/5 hover:text-white',
+            collapsed ? 'justify-center' : 'px-space-sm',
+          )}
+        >
+          <Icon name={collapsed ? 'chevron_right' : 'chevron_left'} size={18} />
+          {!collapsed ? <span className="font-body-sm text-body-sm">Collapse</span> : null}
+        </button>
+        {!collapsed ? (
+          <p className="mt-space-sm font-label-mono-xs text-label-mono-xs text-white/40">
+            Independent operator desk
+          </p>
+        ) : null}
       </div>
     </nav>
   );

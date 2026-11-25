@@ -427,10 +427,19 @@ taxRouter.post(
   asyncRoute(async (req, res) => {
     const b = body(req, AdvanceTaxPayment);
     const { rows } = await query(
+      // Upsert, which is what the table's own constraint comment intends: "a
+      // top-up replaces the row". A plain INSERT meant re-recording a challan
+      // -- correcting a typo in the amount, say -- failed with a raw
+      // `advance_tax_unique` constraint name shown to the user.
       `INSERT INTO advance_tax_payments
          (user_id, financial_year, quarter, paid_on, amount_inr_minor,
           challan_number, bsr_code, receipt_url)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+       ON CONFLICT (user_id, financial_year, quarter, challan_number) DO UPDATE
+         SET paid_on = EXCLUDED.paid_on,
+             amount_inr_minor = EXCLUDED.amount_inr_minor,
+             bsr_code = COALESCE(EXCLUDED.bsr_code, advance_tax_payments.bsr_code),
+             receipt_url = COALESCE(EXCLUDED.receipt_url, advance_tax_payments.receipt_url)
        RETURNING id, financial_year AS "financialYear", quarter, paid_on AS "paidOn",
                  amount_inr_minor AS "amountInrMinor", challan_number AS "challanNumber",
                  bsr_code AS "bsrCode", receipt_url AS "receiptUrl"`,

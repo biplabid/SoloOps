@@ -21,7 +21,9 @@ const IdParam = z.object({ id: Uuid });
 /** Columns selected everywhere, aliased straight into the Job shape. */
 const SELECT = `
   id, company, role, stage, engagement_type AS "engagementType", source,
-  location, remote, rate_minor, rate_currency, rate_period AS "ratePeriod",
+  location, remote, remote_region AS "remoteRegion",
+  rate_minor, rate_currency, rate_max_minor AS "rateMaxMinor",
+  rate_period AS "ratePeriod", cv_version_tag AS "cvVersionTag",
   expected_value_usd_minor AS "expectedValueUsdMinor", probability,
   ats_score AS "atsScore", jd_url AS "jdUrl", jd_text AS "jdText",
   contact_name AS "contactName", contact_email AS "contactEmail",
@@ -63,7 +65,19 @@ jobsRouter.get(
 
     if (q.stage) where.push(`stage = $${params.push(q.stage)}`);
     if (q.source) where.push(`source = $${params.push(q.source)}`);
-    if (q.remote !== undefined) where.push(`remote = $${params.push(q.remote)}`);
+    if (q.remote !== undefined) where.push(`remote = ${params.push(q.remote)}`);
+    if (q.region) where.push(`remote_region = ${params.push(q.region)}::remote_region`);
+    // A job with no rate is excluded once a floor is set: an unknown rate is
+    // not evidence of clearing the bar. The ceiling compares against the
+    // bottom of the range, so a $80-$120 job still matches a $100 ceiling.
+    if (q.rateMinMinor !== undefined) {
+      where.push(
+        `COALESCE(rate_max_minor, rate_minor) >= ${params.push(q.rateMinMinor)}`,
+      );
+    }
+    if (q.rateMaxMinor !== undefined) {
+      where.push(`rate_minor <= ${params.push(q.rateMaxMinor)}`);
+    }
     if (q.q) {
       // Trigram index on (company || ' ' || role) backs this.
       where.push(`(company || ' ' || role) ILIKE $${params.push(`%${q.q}%`)}`);
@@ -191,36 +205,42 @@ jobsRouter.post(
       const { rows } = await client.query<JobRow>(
         `INSERT INTO jobs (
            user_id, company, role, stage, engagement_type, source, location, remote,
+           remote_region, rate_max_minor, cv_version_tag,
            rate_minor, rate_currency, rate_period, expected_value_usd_minor,
            probability, ats_score, jd_url, jd_text, contact_name, contact_email,
            next_action_at, next_action_note, applied_at, tags)
-         VALUES ($1,$2,$3,COALESCE($4,'sourced'),COALESCE($5,'contract'),COALESCE($6,'other'),
-                 $7,COALESCE($8,TRUE),$9,$10,$11,$12,COALESCE($13,10),$14,$15,$16,$17,$18,
-                 $19,$20,$21,COALESCE($22,'{}'))
+         VALUES ($1,$2,$3,COALESCE($4::job_stage,'sourced'),
+                 COALESCE($5::engagement_type,'contract'),COALESCE($6::job_source,'other'),
+                 $7,COALESCE($8,TRUE),$9::remote_region,$10,$11,
+                 $12,$13,$14::rate_period,$15,COALESCE($16,10),$17,$18,$19,$20,$21,
+                 $22,$23,$24,COALESCE($25::text[],'{}'))
          RETURNING ${SELECT}`,
         [
-          req.userId,
-          b.company,
-          b.role,
-          b.stage ?? null,
-          b.engagementType ?? null,
-          b.source ?? null,
-          b.location ?? null,
-          b.remote ?? null,
-          b.rate?.minor ?? null,
-          b.rate?.currency ?? null,
-          b.ratePeriod ?? null,
-          b.expectedValueUsdMinor ?? null,
-          b.probability ?? null,
-          b.atsScore ?? null,
-          b.jdUrl ?? null,
-          b.jdText ?? null,
-          b.contactName ?? null,
-          b.contactEmail ?? null,
-          b.nextActionAt ?? null,
-          b.nextActionNote ?? null,
-          b.appliedAt ?? null,
-          b.tags ?? null,
+          req.userId, // 1
+          b.company, // 2
+          b.role, // 3
+          b.stage ?? null, // 4
+          b.engagementType ?? null, // 5
+          b.source ?? null, // 6
+          b.location ?? null, // 7
+          b.remote ?? null, // 8
+          b.remoteRegion ?? null, // 9
+          b.rateMaxMinor ?? null, // 10
+          b.cvVersionTag ?? null, // 11
+          b.rate?.minor ?? null, // 12
+          b.rate?.currency ?? null, // 13
+          b.ratePeriod ?? null, // 14
+          b.expectedValueUsdMinor ?? null, // 15
+          b.probability ?? null, // 16
+          b.atsScore ?? null, // 17
+          b.jdUrl ?? null, // 18
+          b.jdText ?? null, // 19
+          b.contactName ?? null, // 20
+          b.contactEmail ?? null, // 21
+          b.nextActionAt ?? null, // 22
+          b.nextActionNote ?? null, // 23
+          b.appliedAt ?? null, // 24
+          b.tags ?? null, // 25
         ],
       );
       const job = rows[0];
@@ -245,6 +265,9 @@ const UPDATABLE: Record<string, string> = {
   source: 'source',
   location: 'location',
   remote: 'remote',
+  remoteRegion: 'remote_region',
+  rateMaxMinor: 'rate_max_minor',
+  cvVersionTag: 'cv_version_tag',
   ratePeriod: 'rate_period',
   expectedValueUsdMinor: 'expected_value_usd_minor',
   probability: 'probability',

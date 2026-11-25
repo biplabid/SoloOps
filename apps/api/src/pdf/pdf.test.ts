@@ -156,6 +156,7 @@ const invoice = (over: Partial<Invoice> = {}): Invoice => ({
   number: 'INV-2026-019',
   clientId: '00000000-0000-4000-8000-0000000000c1',
   status: 'sent',
+  billingType: 'hourly',
   issuedOn: '2026-11-01',
   dueOn: '2026-11-15',
   currency: 'USD',

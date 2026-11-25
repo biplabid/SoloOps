@@ -1,15 +1,18 @@
-import { NewJobSheet } from '../components/domain/create.tsx';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   API_ROUTES,
   JOB_FUNNEL_ORDER,
+  REMOTE_REGION_LABELS,
   type Job,
   type JobList,
   type JobStage,
+  type RemoteRegion,
 } from '@soloops/shared';
 import { useCurrency } from '../components/shell/CurrencyToggle.tsx';
+import { NewJobSheet } from '../components/domain/create.tsx';
+import { KanbanBoard } from '../components/domain/kanban.tsx';
 import { OpportunityRow } from '../components/domain/pipeline.tsx';
 import {
   Badge,
@@ -21,6 +24,7 @@ import {
   ErrorState,
   Icon,
   SectionHeader,
+  SegmentedControl,
   Sheet,
   Skeleton,
   cx,
@@ -47,14 +51,23 @@ export function Pipeline() {
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<Job | null>(null);
   const [addOpen, setAddOpen] = useState(false);
+  /** Kanban is the spec's default; the table is the dense alternative. */
+  const [view, setView] = useState<'board' | 'table'>('board');
+  const [region, setRegion] = useState<RemoteRegion | 'all'>('all');
+  /** Hourly-rate floor in major units; 0 means no floor. */
+  const [minRate, setMinRate] = useState(0);
 
   const jobsQuery = useQuery({
-    queryKey: ['jobs', 'list', stage, search],
+    queryKey: ['jobs', 'list', stage, search, region, minRate],
     queryFn: () =>
       api.get<JobList>(API_ROUTES.jobs, {
         limit: 100,
-        stage: stage === 'all' ? undefined : stage,
+        // The board shows every column at once, so a stage filter would empty
+        // five of the six; it applies to the table only.
+        stage: view === 'board' || stage === 'all' ? undefined : stage,
         q: search || undefined,
+        region: region === 'all' ? undefined : region,
+        rateMinMinor: minRate > 0 ? minRate * 100 : undefined,
         sort: 'updated_desc',
       }),
   });
@@ -92,6 +105,54 @@ export function Pipeline() {
           <Badge tone="neutral" className="shrink-0">
             {jobsQuery.data?.total ?? 0}
           </Badge>
+          <SegmentedControl<'board' | 'table'>
+            value={view}
+            onChange={setView}
+            options={[
+              { value: 'board', label: 'Board' },
+              { value: 'table', label: 'Table' },
+            ]}
+          />
+        </div>
+
+        {/* Region pills + compensation floor, per the spec's top controls. */}
+        <div className="flex flex-wrap items-center gap-space-sm">
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            {(['all', 'global', 'us_overlap', 'eu', 'apac'] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setRegion(value as RemoteRegion | 'all')}
+                className={cx(
+                  'shrink-0 rounded-lg px-space-sm py-1 font-label-ui text-label-ui transition-all',
+                  region === value
+                    ? 'bg-slate-dark text-white'
+                    : 'bg-surface-container text-on-surface-variant hover:text-on-surface',
+                )}
+              >
+                {value === 'all' ? 'All regions' : REMOTE_REGION_LABELS[value]}
+              </button>
+            ))}
+          </div>
+
+          <label className="flex min-w-[200px] flex-1 items-center gap-space-xs">
+            <span className="shrink-0 font-label-ui text-label-ui text-on-surface-variant">
+              Min rate
+            </span>
+            <input
+              type="range"
+              min={0}
+              max={250}
+              step={5}
+              value={minRate}
+              onChange={(e) => setMinRate(Number(e.target.value))}
+              className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-surface-container accent-primary"
+              aria-label="Minimum hourly rate"
+            />
+            <span className="w-16 shrink-0 text-right font-label-mono-xs text-label-mono-xs text-on-surface tnum">
+              {minRate === 0 ? 'Any' : `$${minRate}/hr`}
+            </span>
+          </label>
         </div>
 
         <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
@@ -154,6 +215,13 @@ export function Pipeline() {
                 ? 'Try a different company or role.'
                 : 'Opportunities you add will appear here and feed the funnel.'
             }
+          />
+        ) : view === 'board' ? (
+          <KanbanBoard
+            jobs={items}
+            movingId={moveStage.isPending ? moveStage.variables?.id : null}
+            onOpen={setSelected}
+            onMove={(job, next) => moveStage.mutate({ id: job.id, next })}
           />
         ) : (
           <div className="divide-y divide-outline-variant/40">

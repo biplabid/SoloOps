@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   API_ROUTES,
   type Invoice,
   type InvoiceSummary,
   type JobFunnel,
   type JobList,
+  type PlannerResponse,
   type TaxSnapshot,
 } from '@soloops/shared';
 import { useCurrency } from '../components/shell/CurrencyToggle.tsx';
@@ -38,6 +39,7 @@ import { daysUntil, inrShort, money, percent } from '../lib/format.ts';
  * progressively instead of showing one long spinner.
  */
 export function CommandCenter() {
+  const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { display, toDisplay } = useCurrency();
   const [cockpitTab, setCockpitTab] = useState<'funnel' | 'revenue'>('funnel');
@@ -60,6 +62,27 @@ export function CommandCenter() {
   const taxQuery = useQuery({
     queryKey: ['tax', 'snapshot'],
     queryFn: () => api.get<TaxSnapshot>(API_ROUTES.tax),
+  });
+
+  /** Today's planner, for the tickable half of the checklist. */
+  const plannerQuery = useQuery({
+    queryKey: ['planner', 'today'],
+    queryFn: () => api.get<PlannerResponse>(API_ROUTES.planner, { view: 'day' }),
+  });
+
+  /** Ticking a task completes it; ticking a follow-up clears its reminder. */
+  const completeTask = useMutation({
+    mutationFn: (id: string) => api.patch(`${API_ROUTES.planner}/tasks/${id}`, { done: true }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['planner'] });
+    },
+  });
+  const clearFollowUp = useMutation({
+    mutationFn: (id: string) =>
+      api.patch(`${API_ROUTES.jobs}/${id}`, { nextActionAt: null, nextActionNote: null }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['jobs'] });
+    },
   });
 
   const overdueQuery = useQuery({
@@ -231,7 +254,7 @@ export function CommandCenter() {
             action={
               <button
                 type="button"
-                onClick={() => navigate('/finance/tax')}
+                onClick={() => navigate('/tax')}
                 className="font-label-ui text-label-ui uppercase tracking-wide text-primary px-space-xs py-1 rounded-lg hover:bg-primary-fixed transition-colors"
               >
                 Vault
@@ -262,7 +285,7 @@ export function CommandCenter() {
               tone={nextTax.status === 'overdue' ? 'danger' : 'warning'}
               title={`Pay ${nextTax.quarter} advance tax`}
               detail={`${inrShort(nextTax.shortfallInrMinor)} short · due ${nextTax.dueOn}`}
-              onAct={() => navigate('/finance/tax')}
+              onAct={() => navigate('/tax')}
             />
           ) : null}
 
@@ -301,6 +324,25 @@ export function CommandCenter() {
                 title={job.nextActionNote ?? `Follow up with ${job.company}`}
                 detail={`${job.role} · ${daysUntil(job.nextActionAt)}`}
                 onAct={() => navigate('/pipeline')}
+                onComplete={() => clearFollowUp.mutate(job.id)}
+                completing={clearFollowUp.isPending && clearFollowUp.variables === job.id}
+              />
+            ))}
+
+          {(plannerQuery.data?.days?.[0]?.tasks ?? [])
+            .filter((task) => !task.done)
+            .slice(0, 4)
+            .map((task) => (
+              <ActionItem
+                key={task.id}
+                icon="task_alt"
+                tone={task.priority === 'urgent' || task.priority === 'high' ? 'warning' : 'neutral'}
+                title={task.title}
+                detail={task.dueOn ? `Due ${daysUntil(task.dueOn)}` : 'No due date'}
+                actLabel="Plan"
+                onAct={() => navigate('/planner')}
+                onComplete={() => completeTask.mutate(task.id)}
+                completing={completeTask.isPending && completeTask.variables === task.id}
               />
             ))}
         </div>

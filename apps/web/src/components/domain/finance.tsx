@@ -1,4 +1,4 @@
-import type { FircStatus, Invoice, InvoiceStatus } from '@soloops/shared';
+import type { BillingType, FircStatus, Invoice, InvoiceStatus } from '@soloops/shared';
 import { daysUntil, inrShort, label, money, shortDate } from '../../lib/format.ts';
 import { Badge, DetailRow, Icon, cx, type Semantic } from '../ui/index.tsx';
 
@@ -10,6 +10,13 @@ const STATUS_TONE: Record<InvoiceStatus, Semantic> = {
   paid: 'success',
   overdue: 'danger',
   void: 'neutral',
+};
+
+/** Billing arrangement, shown as a chip on each ledger row. */
+const BILLING_ICON: Record<BillingType, string> = {
+  retainer: 'autorenew',
+  hourly: 'schedule',
+  milestone: 'flag',
 };
 
 /** FIRC / inward-remittance compliance chip (DESIGN.md section 5.5). */
@@ -79,6 +86,10 @@ export function InvoiceLedgerRow({
           {invoice.client?.name ?? 'Unknown client'}
         </div>
         <div className="flex items-center gap-1 mt-1 flex-wrap">
+          {/* Billing Type, which the spec lists as a ledger column. */}
+          <Badge tone="neutral" icon={BILLING_ICON[invoice.billingType]}>
+            {invoice.billingType}
+          </Badge>
           <InvoiceStatusBadge invoice={invoice} />
           <FircBadge status={invoice.fircStatus} />
         </div>

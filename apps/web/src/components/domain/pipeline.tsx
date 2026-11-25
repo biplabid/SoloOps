@@ -4,6 +4,7 @@ import { Badge, Icon, cx, type Semantic } from '../ui/index.tsx';
 
 const STAGE_TONE: Record<JobStage, Semantic> = {
   sourced: 'neutral',
+  cv_tailored: 'primary',
   applied: 'info',
   screening: 'primary',
   interviewing: 'warning',
@@ -111,6 +112,8 @@ export function ActionItem({
   icon = 'bolt',
   onAct,
   actLabel = 'Open',
+  onComplete,
+  completing,
 }: {
   title: string;
   detail: string;
@@ -118,6 +121,14 @@ export function ActionItem({
   icon?: string;
   onAct?: () => void;
   actLabel?: string;
+  /**
+   * Makes the row tickable. Only supplied for items the user can actually
+   * finish from here -- a follow-up or a task. Paying advance tax is not one
+   * of them, and offering a checkbox for it would invite marking a statutory
+   * obligation done without doing it.
+   */
+  onComplete?: () => void;
+  completing?: boolean;
 }) {
   const accent: Record<Semantic, string> = {
     neutral: 'bg-surface-container-high text-on-surface-variant',
@@ -130,6 +141,22 @@ export function ActionItem({
 
   return (
     <div className="flex items-center gap-space-sm py-space-xs">
+      {onComplete ? (
+        <button
+          type="button"
+          onClick={onComplete}
+          disabled={completing}
+          aria-label={`Mark done: ${title}`}
+          className={cx(
+            'flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors',
+            completing
+              ? 'border-success bg-success text-white'
+              : 'border-outline text-transparent hover:border-success hover:text-success/40',
+          )}
+        >
+          <Icon name="check" size={14} />
+        </button>
+      ) : null}
       <div
         className={cx(
           'flex items-center justify-center w-7 h-7 rounded-lg shrink-0',

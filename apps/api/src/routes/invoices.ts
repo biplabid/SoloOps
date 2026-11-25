@@ -81,6 +81,7 @@ async function invoicePdfInput(
 
 const SELECT = `
   i.id, i.number, i.client_id AS "clientId", i.status,
+  i.billing_type AS "billingType",
   i.issued_on AS "issuedOn", i.due_on AS "dueOn", i.currency,
   i.subtotal_minor AS "subtotalMinor", i.tax_rate_pct::float AS "taxRatePct",
   i.tax_minor AS "taxMinor", i.total_minor AS "totalMinor",
@@ -309,7 +310,7 @@ invoicesRouter.post(
       `INSERT INTO clients (user_id, name, legal_name, country_code, is_export, currency,
                             email, address_lines, tax_id,
                             default_rate_minor, default_rate_currency)
-       VALUES ($1,$2,$3,$4,COALESCE($5,TRUE),$6,$7,COALESCE($8,'{}'),$9,$10,$11)
+       VALUES ($1,$2,$3,$4,COALESCE($5,TRUE),$6,$7,COALESCE($8::text[],'{}'),$9,$10,$11)
        RETURNING id, name, legal_name AS "legalName", country_code AS "countryCode",
                  is_export AS "isExport", currency, email,
                  address_lines AS "addressLines", tax_id AS "taxId",
@@ -502,35 +503,40 @@ invoicesRouter.post(
 
       const { rows: inserted } = await client.query<{ id: string }>(
         `INSERT INTO invoices
-           (user_id, number, client_id, status, issued_on, due_on, currency,
+           (user_id, number, client_id, status, billing_type, issued_on, due_on, currency,
             subtotal_minor, tax_rate_pct, tax_minor, total_minor,
             fx_rate_to_inr, settled_inr_minor, paid_on, firc_status,
             firc_reference, wire_routing, notes, job_id)
-         VALUES ($1,$2,$3,COALESCE($4,'draft'),$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,
-                 COALESCE($15, CASE WHEN $16 THEN 'pending_inward' ELSE 'not_applicable' END),
-                 $17,$18,$19,$20)
+         VALUES ($1,$2,$3,COALESCE($4::invoice_status,'draft'),
+                 COALESCE($5::billing_type,'hourly'),
+                 $6,$7,$8,$9,$10,$11,$12,$13,$14,$15,
+                 COALESCE($16::firc_status,
+                          CASE WHEN $17 THEN 'pending_inward'::firc_status
+                               ELSE 'not_applicable'::firc_status END),
+                 $18,$19,$20,$21)
          RETURNING id`,
         [
-          req.userId,
-          number,
-          b.clientId,
-          b.status ?? null,
-          b.issuedOn,
-          b.dueOn,
-          currency,
-          subtotalMinor,
-          taxRatePct,
-          taxMinor,
-          totalMinor,
-          fxRate,
-          b.settledInrMinor ?? null,
-          b.paidOn ?? null,
-          b.fircStatus ?? null,
-          clientRow.isExport,
-          b.fircReference ?? null,
-          b.wireRouting ? JSON.stringify(b.wireRouting) : null,
-          b.notes ?? null,
-          b.jobId ?? null,
+          req.userId, // 1
+          number, // 2
+          b.clientId, // 3
+          b.status ?? null, // 4
+          b.billingType ?? null, // 5
+          b.issuedOn, // 6
+          b.dueOn, // 7
+          currency, // 8
+          subtotalMinor, // 9
+          taxRatePct, // 10
+          taxMinor, // 11
+          totalMinor, // 12
+          fxRate, // 13
+          b.settledInrMinor ?? null, // 14
+          b.paidOn ?? null, // 15
+          b.fircStatus ?? null, // 16
+          clientRow.isExport, // 17 - only feeds the CASE above
+          b.fircReference ?? null, // 18
+          b.wireRouting ? JSON.stringify(b.wireRouting) : null, // 19
+          b.notes ?? null, // 20
+          b.jobId ?? null, // 21
         ],
       );
       const invoiceId = inserted[0]?.id;
@@ -541,7 +547,7 @@ invoicesRouter.post(
           `INSERT INTO invoice_line_items
              (invoice_id, description, quantity, unit, unit_price_minor,
               amount_minor, time_block_ids, sort_order)
-           VALUES ($1,$2,$3,$4,$5,$6,COALESCE($7,'{}'),$8)`,
+           VALUES ($1,$2,$3,$4::invoice_unit,$5,$6,COALESCE($7::uuid[],'{}'),$8)`,
           [
             invoiceId,
             line.description,
@@ -585,6 +591,7 @@ invoicesRouter.patch(
     const columns: Record<string, string> = {
       number: 'number',
       status: 'status',
+      billingType: 'billing_type',
       issuedOn: 'issued_on',
       dueOn: 'due_on',
       currency: 'currency',

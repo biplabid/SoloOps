@@ -27,6 +27,10 @@ export const ClientCreate = Client.omit({ id: true, createdAt: true }).partial({
 });
 export type ClientCreate = z.infer<typeof ClientCreate>;
 
+/** The ledger's Billing Type column. */
+export const BillingType = z.enum(['retainer', 'hourly', 'milestone']);
+export type BillingType = z.infer<typeof BillingType>;
+
 export const InvoiceStatus = z.enum([
   'draft',
   'sent',
@@ -71,6 +75,7 @@ export const Invoice = z.object({
   clientId: Uuid,
   client: Client.pick({ id: true, name: true, countryCode: true, isExport: true }).optional(),
   status: InvoiceStatus,
+  billingType: BillingType,
   issuedOn: IsoDate,
   dueOn: IsoDate,
   currency: Currency,
@@ -110,6 +115,7 @@ export const InvoiceCreate = Invoice.omit({
   .partial({
     number: true,
     status: true,
+    billingType: true,
     taxRatePct: true,
     fxRateToInr: true,
     settledInrMinor: true,
