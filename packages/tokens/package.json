@@ -1,0 +1,13 @@
+{
+  "name": "@soloops/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tailwind-preset": "./tailwind-preset.cjs",
+    "./tokens.css": "./src/tokens.css",
+    "./stitch-theme.json": "./src/stitch-theme.json"
+  }
+}
