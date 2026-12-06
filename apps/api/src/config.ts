@@ -55,7 +55,9 @@ const Env = z.object({
   JWKS_URI: z.string().url().optional(),
 
   /** CV tailoring falls back to deterministic heuristics when unset. */
-  ANTHROPIC_API_KEY: z.string().optional(),
+  // Trimmed: a key saved with `echo` or a text editor often carries a
+  // trailing newline, which the API rejects as an invalid key.
+  ANTHROPIC_API_KEY: z.string().trim().optional(),
   CV_TAILOR_MODEL: z.string().default('claude-opus-5-5'),
   /** Effort for the tailoring call; rewriting bullets does not need `high`. */
   CV_TAILOR_EFFORT: z.enum(['low', 'medium', 'high', 'xhigh', 'max']).default('low'),
