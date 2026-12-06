@@ -7,6 +7,7 @@
  * tweak belongs in the token preset, not inlined per screen.
  */
 import { useEffect, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 
 export function cx(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(' ');
@@ -452,7 +453,11 @@ export function Sheet({
   }, [open, onClose]);
 
   if (!open) return null;
-  return (
+  // Portalled to <body>: callers render sheets from inside the sticky header,
+  // whose backdrop-filter makes it the containing block for `position: fixed`
+  // descendants. Rendered in place, the drawer was clipped to the header's
+  // height and its form fields were unreachable.
+  return createPortal(
     <div className="fixed inset-0 z-[60] flex items-end md:items-stretch md:justify-end">
       <button
         type="button"
@@ -482,7 +487,8 @@ export function Sheet({
           </div>
         ) : null}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
