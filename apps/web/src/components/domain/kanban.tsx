@@ -168,7 +168,10 @@ function JobCard({
       }}
       onDragEnd={onDragEnd}
       className={cx(
-        'group rounded-lg border border-outline-variant bg-surface p-space-sm shadow-card cursor-grab active:cursor-grabbing',
+        // `relative` anchors the card's sr-only label. Without a positioned
+        // ancestor it resolved against the page, escaped the board's scroll
+        // container and widened the whole document by the board's overflow.
+        'relative group rounded-lg border border-outline-variant bg-surface p-space-sm shadow-card cursor-grab active:cursor-grabbing',
         busy && 'opacity-60',
       )}
     >
