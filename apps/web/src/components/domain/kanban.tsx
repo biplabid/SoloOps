@@ -41,8 +41,10 @@ export function KanbanBoard({
     KANBAN_COLUMNS.find((c) => (c.stages as readonly JobStage[]).includes(stage))?.id ?? null;
 
   return (
-    <div className="-mx-margin md:mx-0 overflow-x-auto no-scrollbar">
-      <div className="flex gap-space-sm px-margin md:px-0 min-w-max pb-space-xs">
+    // The scrollbar is deliberately visible: hidden, a mouse user had no way
+    // to reach the columns past the viewport edge.
+    <div className="-mx-margin md:mx-0 overflow-x-auto [scrollbar-width:thin]">
+      <div className="flex gap-space-sm px-margin md:px-0 min-w-max pb-space-sm">
         {KANBAN_COLUMNS.map((column) => {
           const cards = jobs.filter((j) => columnOf(j.stage) === column.id);
           const value = cards.reduce((sum, j) => sum + (j.expectedValueUsdMinor ?? 0), 0);

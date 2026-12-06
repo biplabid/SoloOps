@@ -125,7 +125,15 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh bg-surface">
       <SideNav collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
 
-      <div className={cx('flex flex-col min-h-dvh', collapsed ? 'md:pl-16' : 'md:pl-60')}>
+      {/* overflow-x-clip (not hidden): wide content such as the kanban board
+          scrolls inside its own container instead of widening the page, and
+          unlike overflow-hidden it does not break the sticky header. */}
+      <div
+        className={cx(
+          'flex flex-col min-h-dvh min-w-0 overflow-x-clip',
+          collapsed ? 'md:pl-16' : 'md:pl-60',
+        )}
+      >
         <header className="sticky top-0 z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-card">
           <div className="h-16 px-margin flex items-center justify-between gap-space-sm">
             <div className="flex items-center gap-space-sm min-w-0">
