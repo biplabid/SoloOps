@@ -1,6 +1,9 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import {
+  CV_IMPORT_MAX_BYTES,
+  CvImportRequest,
+  CvProfileDraft,
   CvTailorRequest,
   Uuid,
   atsBand,
@@ -8,8 +11,9 @@ import {
   type CvProfile,
   type CvTailorResponse,
 } from '@soloops/shared';
-import { query } from '../db/pool.ts';
+import { query, withTransaction, type Queryable } from '../db/pool.ts';
 import { analyse, blockRelevance, fitIndicators } from '../lib/ats.ts';
+import { importCv } from '../lib/cv-import-llm.ts';
 import { badRequest, notFound } from '../lib/errors.ts';
 import { tailorWithLlm } from '../lib/tailor-llm.ts';
 import { asyncRoute, body, paramsOf, queryOf, validate } from '../middleware/index.ts';
@@ -58,6 +62,105 @@ cvRouter.get(
     res.json(await loadProfile(req.userId));
   }),
 );
+
+/**
+ * POST /api/cv/import
+ *
+ * Reads an uploaded CV and returns it as a CvProfileDraft for the user to
+ * review. Stores nothing: the draft only becomes the base CV through
+ * PUT /api/cv/profile, so a bad parse never silently replaces a good CV.
+ */
+cvRouter.post(
+  '/import',
+  validate({ body: CvImportRequest }),
+  asyncRoute(async (req, res) => {
+    const input = body(req, CvImportRequest);
+    if (input.source !== 'text') {
+      const bytes = Buffer.byteLength(input.contentBase64, 'base64');
+      if (bytes > CV_IMPORT_MAX_BYTES) {
+        throw badRequest(
+          `that file is ${(bytes / 1024 / 1024).toFixed(1)} MB; the limit is ${CV_IMPORT_MAX_BYTES / 1024 / 1024} MB`,
+        );
+      }
+    }
+    res.json(await importCv(input));
+  }),
+);
+
+/**
+ * PUT /api/cv/profile
+ *
+ * Replaces the default profile -- details and every block -- with the
+ * reviewed draft. The profile row keeps its id so tailoring history still
+ * points at it. Stored ATS scores on opportunities were computed against the
+ * old CV and would now mislead, so they are cleared in the same transaction;
+ * the next tailoring run recomputes them.
+ */
+cvRouter.put(
+  '/profile',
+  validate({ body: CvProfileDraft }),
+  asyncRoute(async (req, res) => {
+    const draft = body(req, CvProfileDraft);
+    await withTransaction((client) => replaceBaseCv(client, req.userId, draft));
+    res.json(await loadProfile(req.userId));
+  }),
+);
+
+/**
+ * The body of PUT /api/cv/profile. Takes the transaction's client so the
+ * caller owns COMMIT/ROLLBACK -- the route commits, tests roll back.
+ * Returns the profile id.
+ */
+export async function replaceBaseCv(
+  client: Queryable,
+  userId: string,
+  draft: CvProfileDraft,
+): Promise<string> {
+  const { rows: existing } = await client.query<{ id: string }>(
+    `SELECT id FROM cv_profiles WHERE user_id = $1
+      ORDER BY is_default DESC, updated_at DESC LIMIT 1 FOR UPDATE`,
+    [userId],
+  );
+
+  let profileId = existing[0]?.id;
+  const details = [
+    draft.name,
+    draft.headline,
+    draft.summary,
+    draft.email,
+    draft.phone,
+    JSON.stringify(draft.links),
+  ];
+  if (profileId) {
+    await client.query(
+      `UPDATE cv_profiles
+          SET name = $3, headline = $4, summary = $5, email = $6, phone = $7,
+              links = $8::jsonb, is_default = TRUE
+        WHERE id = $1 AND user_id = $2`,
+      [profileId, userId, ...details],
+    );
+    await client.query('DELETE FROM cv_blocks WHERE profile_id = $1', [profileId]);
+  } else {
+    const { rows } = await client.query<{ id: string }>(
+      `INSERT INTO cv_profiles (user_id, name, headline, summary, email, phone, links, is_default)
+       VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,TRUE) RETURNING id`,
+      [userId, ...details],
+    );
+    profileId = rows[0]!.id;
+  }
+
+  for (const [index, b] of draft.blocks.entries()) {
+    await client.query(
+      `INSERT INTO cv_blocks (user_id, profile_id, kind, title, organisation,
+                              start_date, end_date, bullets, skills, enabled, sort_order)
+       VALUES ($1,$2,$3::cv_block_kind,$4,$5,$6,$7,$8::text[],$9::text[],TRUE,$10)`,
+      [userId, profileId, b.kind, b.title, b.organisation, b.startDate, b.endDate, b.bullets, b.skills, index],
+    );
+  }
+
+  await client.query('UPDATE jobs SET ats_score = NULL WHERE user_id = $1', [userId]);
+  return profileId;
+}
 
 // GET /api/cv/profile/:id
 cvRouter.get(

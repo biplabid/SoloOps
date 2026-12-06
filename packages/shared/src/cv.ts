@@ -30,6 +30,62 @@ export const CvProfile = z.object({
 });
 export type CvProfile = z.infer<typeof CvProfile>;
 
+/**
+ * A CV block before it is stored: no id, no enabled/sortOrder (the server
+ * assigns order from array position and enables every imported block).
+ */
+export const CvBlockDraft = CvBlock.pick({
+  kind: true,
+  title: true,
+  organisation: true,
+  startDate: true,
+  endDate: true,
+  bullets: true,
+  skills: true,
+});
+export type CvBlockDraft = z.infer<typeof CvBlockDraft>;
+
+/**
+ * The structured base CV the import returns for review, and the body of
+ * PUT /api/cv/profile that replaces the default profile with it.
+ */
+export const CvProfileDraft = CvProfile.pick({
+  name: true,
+  headline: true,
+  summary: true,
+  email: true,
+  phone: true,
+  links: true,
+}).extend({
+  blocks: z.array(CvBlockDraft).max(60),
+});
+export type CvProfileDraft = z.infer<typeof CvProfileDraft>;
+
+/** Largest CV file the import accepts, before base64 encoding. */
+export const CV_IMPORT_MAX_BYTES = 8 * 1024 * 1024;
+
+/**
+ * POST /api/cv/import - turn an uploaded CV into a CvProfileDraft.
+ * Nothing is stored: the user reviews the draft, then PUTs it.
+ */
+export const CvImportRequest = z.discriminatedUnion('source', [
+  z.object({
+    source: z.literal('pdf'),
+    filename: z.string().max(200).optional(),
+    contentBase64: z.string().min(1),
+  }),
+  z.object({
+    source: z.literal('docx'),
+    filename: z.string().max(200).optional(),
+    contentBase64: z.string().min(1),
+  }),
+  z.object({
+    source: z.literal('text'),
+    text: z.string().min(80, 'paste the full CV text').max(100_000),
+  }),
+]);
+export type CvImportRequest = z.infer<typeof CvImportRequest>;
+
 export const SummaryTone = z.enum(['executive', 'technical', 'concise', 'impact']);
 export type SummaryTone = z.infer<typeof SummaryTone>;
 

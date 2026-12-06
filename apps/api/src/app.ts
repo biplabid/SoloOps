@@ -68,6 +68,10 @@ export function createApp() {
       maxAge: 86_400,
     }),
   );
+  // A CV file arrives base64-encoded in JSON (8 MB file -> ~11 MB body).
+  // Mounted first so the 1 MB parser below sees an already-parsed body and
+  // skips it; every other route keeps the tighter limit.
+  app.use('/api/cv/import', express.json({ limit: '12mb' }));
   app.use(express.json({ limit: '1mb' }));
   app.use(
     pinoHttp({

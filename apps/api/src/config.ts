@@ -59,6 +59,11 @@ const Env = z.object({
   CV_TAILOR_MODEL: z.string().default('claude-opus-5-5'),
   /** Effort for the tailoring call; rewriting bullets does not need `high`. */
   CV_TAILOR_EFFORT: z.enum(['low', 'medium', 'high', 'xhigh', 'max']).default('low'),
+  /**
+   * Effort for base-CV import. Transcription with judgement about where one
+   * role ends and the next begins; `medium` is the model's own default.
+   */
+  CV_IMPORT_EFFORT: z.enum(['low', 'medium', 'high', 'xhigh', 'max']).default('medium'),
 
   /** FX provider for the dual-currency pill; cached in the fx_rates table. */
   FX_API_URL: z.string().url().default('https://api.frankfurter.app/latest'),

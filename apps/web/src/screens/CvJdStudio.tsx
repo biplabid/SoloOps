@@ -15,6 +15,7 @@ import {
   FitIndicators,
   KeywordChip,
 } from '../components/domain/studio.tsx';
+import { BaseCvSheet } from '../components/domain/base-cv.tsx';
 import {
   Badge,
   Button,
@@ -54,6 +55,7 @@ export function CvJdStudio() {
   const [queued, setQueued] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [jdOpen, setJdOpen] = useState(false);
+  const [baseCvOpen, setBaseCvOpen] = useState(false);
 
   const profileQuery = useQuery({
     queryKey: ['cv', 'profile'],
@@ -121,7 +123,34 @@ export function CvJdStudio() {
 
   return (
     <div className="flex flex-col gap-space-md">
-      {/* Target opportunity + ATS gauge */}
+      {/* Which CV every score is measured against, and the way to replace it. */}
+      <Card className="flex items-center gap-space-sm py-space-sm">
+        <Icon name="badge" size={20} className="text-primary shrink-0" />
+        <div className="flex-1 min-w-0">
+          <Caption>Base CV</Caption>
+          <p className="font-body-sm text-body-sm text-on-surface truncate">
+            {profile
+              ? `${profile.name}${profile.headline ? ` — ${profile.headline}` : ''} · ${
+                  (profile.blocks ?? []).length
+                } sections`
+              : profileQuery.isPending
+                ? 'Loading…'
+                : 'None yet'}
+          </p>
+        </div>
+        <Button variant="primary" icon="upload_file" onClick={() => setBaseCvOpen(true)}>
+          {profile ? 'Replace' : 'Upload'}
+        </Button>
+      </Card>
+      <BaseCvSheet
+        open={baseCvOpen}
+        onClose={() => {
+          setBaseCvOpen(false);
+          // Results on screen were scored against the old CV.
+          tailor.reset();
+        }}
+        current={profile}
+      />
       <Card className="flex items-center gap-space-md">
         <AtsGauge
           score={result?.atsScore ?? 0}
