@@ -344,8 +344,11 @@ jobsRouter.post(
       if (!prev) throw notFound('job');
 
       const { rows } = await client.query<JobRow>(
-        `UPDATE jobs SET stage = $3,
-                applied_at = CASE WHEN $3 = 'applied' AND applied_at IS NULL
+        // $3 is cast explicitly: used bare in both the SET and the CASE,
+        // Postgres deduces job_stage for one and text for the other and
+        // rejects the statement ("inconsistent types deduced for parameter").
+        `UPDATE jobs SET stage = $3::job_stage,
+                applied_at = CASE WHEN $3::job_stage = 'applied' AND applied_at IS NULL
                                   THEN CURRENT_DATE ELSE applied_at END
           WHERE id = $1 AND user_id = $2 RETURNING ${SELECT}`,
         [id, req.userId, stage],
