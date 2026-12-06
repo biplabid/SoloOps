@@ -80,6 +80,10 @@ const Env = z.object({
    * drive to write into (DRIVE_SHARED_DRIVE_ID).
    */
   DRIVE_AUTH_MODE: z.enum(['oauth', 'service_account']).default('oauth'),
+
+  /** The owner's display name and email, shown in the header's user menu. */
+  OWNER_NAME: optionalEnv(),
+  OWNER_EMAIL: optionalEnv(),
   GOOGLE_CLIENT_ID: optionalEnv(),
   GOOGLE_CLIENT_SECRET: optionalEnv(),
   GOOGLE_REDIRECT_URI: z.preprocess(

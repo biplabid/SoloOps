@@ -17,4 +17,5 @@ export const API_ROUTES = {
   documents: '/api/documents',
   drive: '/api/drive',
   health: '/api/health',
+  me: '/api/me',
 } as const;

@@ -53,3 +53,15 @@ export type ApiError = z.infer<typeof ApiError>;
 /** Indian FY label, e.g. "2026-27". Tax rules are FY-scoped. */
 export const FinancialYear = z.string().regex(/^\d{4}-\d{2}$/, 'expected FY like 2026-27');
 export type FinancialYear = z.infer<typeof FinancialYear>;
+
+/** GET /api/me - the signed-in owner, for the header's user menu. */
+export const Me = z.object({
+  name: z.string(),
+  email: z.string().nullable(),
+  /** `google_iap` when the request came through IAP's Google sign-in. */
+  signedInVia: z.enum(['google_iap', 'none']),
+  timezone: z.string().nullable(),
+  homeCurrency: z.string().nullable(),
+  billingCurrency: z.string().nullable(),
+});
+export type Me = z.infer<typeof Me>;

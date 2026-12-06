@@ -12,6 +12,7 @@ import { cvRouter } from './routes/cv.ts';
 import { documentsRouter, driveRouter } from './routes/documents.ts';
 import { invoicesRouter } from './routes/invoices.ts';
 import { jobsRouter } from './routes/jobs.ts';
+import { meRouter } from './routes/me.ts';
 import { plannerRouter } from './routes/planner.ts';
 import { taxRouter } from './routes/tax.ts';
 
@@ -132,6 +133,7 @@ export function createApp() {
 
   // Everything below is user-scoped.
   app.use('/api', auth());
+  app.use('/api/me', meRouter);
   app.use('/api/jobs', jobsRouter);
   app.use('/api/cv', cvRouter);
   app.use('/api/planner', plannerRouter);

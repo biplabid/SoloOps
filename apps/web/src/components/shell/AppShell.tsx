@@ -4,6 +4,7 @@ import { NAV_ITEMS } from '@soloops/tokens';
 import { Icon, cx } from '../ui/index.tsx';
 import { LogTimeSheet, NewInvoiceSheet, NewJobSheet } from '../domain/create.tsx';
 import { CurrencyToggle } from './CurrencyToggle.tsx';
+import { NotificationsMenu, UserMenu } from './HeaderMenus.tsx';
 
 /**
  * Global quick-add, per the spec's sticky header: + New Job, + Log Time,
@@ -153,17 +154,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="flex items-center gap-space-xs">
               <QuickAdd />
               <CurrencyToggle />
-              <button
-                type="button"
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors relative"
-                aria-label="Notifications"
-              >
-                <Icon name="notifications" size={20} />
-                <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-error rounded-full" />
-              </button>
-              <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
-                <Icon name="person" size={18} className="text-on-primary" />
-              </div>
+              <NotificationsMenu />
+              <UserMenu />
             </div>
           </div>
         </header>
