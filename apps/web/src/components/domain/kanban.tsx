@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import {
   KANBAN_COLUMNS,
   primaryStageFor,
@@ -23,6 +23,46 @@ import { AtsBadge } from './pipeline.tsx';
  * larger than the code. Every column is also a plain select on the card, so
  * the board stays usable by keyboard and on touch, where dragging is awkward.
  */
+/** Below this the board stops shrinking and the page scrolls instead. */
+const MIN_BOARD_HEIGHT = 360;
+
+/**
+ * Caps the element's height so its bottom edge lands at the bottom of the
+ * viewport (less whatever the page renders beneath it). The board then
+ * scrolls vertically inside itself, which keeps its horizontal scrollbar on
+ * screen instead of below a long column the user has to scroll past first.
+ */
+function useFitToViewport(ref: RefObject<HTMLElement>) {
+  const [maxHeight, setMaxHeight] = useState<number | undefined>(undefined);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const rect = el.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      // Content below the board (card padding, page padding, the mobile tab
+      // bar's spacer). Independent of the board's own height, so applying
+      // the cap does not change the next measurement.
+      const below = document.documentElement.scrollHeight - (top + rect.height);
+      const next = Math.max(MIN_BOARD_HEIGHT, Math.floor(window.innerHeight - top - below));
+      setMaxHeight((prev) => (prev !== undefined && Math.abs(prev - next) < 2 ? prev : next));
+    };
+    measure();
+    // Filters wrapping, the header resizing, or the window changing all move
+    // the board's top edge.
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    window.addEventListener('resize', measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [ref]);
+
+  return maxHeight;
+}
+
 export function KanbanBoard({
   jobs,
   onMove,
@@ -36,14 +76,21 @@ export function KanbanBoard({
 }) {
   const [dragging, setDragging] = useState<Job | null>(null);
   const [over, setOver] = useState<KanbanColumnId | null>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const maxHeight = useFitToViewport(scroller);
 
   const columnOf = (stage: JobStage) =>
     KANBAN_COLUMNS.find((c) => (c.stages as readonly JobStage[]).includes(stage))?.id ?? null;
 
   return (
     // The scrollbar is deliberately visible: hidden, a mouse user had no way
-    // to reach the columns past the viewport edge.
-    <div className="-mx-margin md:mx-0 overflow-x-auto [scrollbar-width:thin]">
+    // to reach the columns past the viewport edge. The height cap keeps it
+    // pinned near the bottom of the window (see useFitToViewport).
+    <div
+      ref={scroller}
+      style={{ maxHeight }}
+      className="-mx-margin md:mx-0 overflow-auto [scrollbar-width:thin]"
+    >
       <div className="flex gap-space-sm px-margin md:px-0 min-w-max pb-space-sm">
         {KANBAN_COLUMNS.map((column) => {
           const cards = jobs.filter((j) => columnOf(j.stage) === column.id);
