@@ -10,3 +10,6 @@ coverage/
 .vite/
 apps/web/dist/
 apps/api/dist/
+.mcp.json
+.mcp.json.bak
+*.bak
