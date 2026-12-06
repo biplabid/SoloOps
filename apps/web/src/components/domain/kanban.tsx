@@ -23,8 +23,14 @@ import { AtsBadge } from './pipeline.tsx';
  * larger than the code. Every column is also a plain select on the card, so
  * the board stays usable by keyboard and on touch, where dragging is awkward.
  */
-/** Below this the board stops shrinking and the page scrolls instead. */
-const MIN_BOARD_HEIGHT = 360;
+/**
+ * Below this the board stops shrinking and the page scrolls instead. Kept
+ * low on purpose: on a short laptop window at 150% scaling the header and
+ * filters leave only ~300px, and a higher floor pushed the horizontal
+ * scrollbar below the fold -- the exact thing the cap exists to prevent.
+ * 200px still shows a full card plus the column header.
+ */
+const MIN_BOARD_HEIGHT = 200;
 
 /**
  * Caps the element's height so its bottom edge lands at the bottom of the
