@@ -65,18 +65,16 @@ jobsRouter.get(
 
     if (q.stage) where.push(`stage = $${params.push(q.stage)}`);
     if (q.source) where.push(`source = $${params.push(q.source)}`);
-    if (q.remote !== undefined) where.push(`remote = ${params.push(q.remote)}`);
-    if (q.region) where.push(`remote_region = ${params.push(q.region)}::remote_region`);
+    if (q.remote !== undefined) where.push(`remote = $${params.push(q.remote)}`);
+    if (q.region) where.push(`remote_region = $${params.push(q.region)}::remote_region`);
     // A job with no rate is excluded once a floor is set: an unknown rate is
     // not evidence of clearing the bar. The ceiling compares against the
     // bottom of the range, so a $80-$120 job still matches a $100 ceiling.
     if (q.rateMinMinor !== undefined) {
-      where.push(
-        `COALESCE(rate_max_minor, rate_minor) >= ${params.push(q.rateMinMinor)}`,
-      );
+      where.push(`COALESCE(rate_max_minor, rate_minor) >= $${params.push(q.rateMinMinor)}`);
     }
     if (q.rateMaxMinor !== undefined) {
-      where.push(`rate_minor <= ${params.push(q.rateMaxMinor)}`);
+      where.push(`rate_minor <= $${params.push(q.rateMaxMinor)}`);
     }
     if (q.q) {
       // Trigram index on (company || ' ' || role) backs this.

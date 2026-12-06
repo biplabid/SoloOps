@@ -87,7 +87,7 @@ plannerRouter.get(
     const params: unknown[] = [req.userId, from, end];
     const categoryFilter = q.category ? ` AND category = $${params.push(q.category)}` : '';
 
-    const [blocks, tasks, timer] = await Promise.all([
+    const [blocks, tasks, timer, zone] = await Promise.all([
       query<TimeBlock>(
         `SELECT ${BLOCK_SELECT} FROM time_blocks
           WHERE user_id = $1
@@ -108,7 +108,28 @@ plannerRouter.get(
         q.category ? [req.userId, from, q.category] : [req.userId, from],
       ),
       activeTimer(req.userId),
+      query<{ timezone: string }>('SELECT timezone FROM users WHERE id = $1', [req.userId]),
     ]);
+
+    /**
+     * Which calendar day a block belongs to, in the user's own timezone.
+     *
+     * Two bugs met here. `starts_at` is TIMESTAMPTZ, so node-postgres hands
+     * back a Date, and the previous `b.startsAt.slice(0, 10)` threw
+     * "slice is not a function" -- this endpoint returned 500 for any user
+     * with a single time block, which is every real user. And slicing the
+     * UTC ISO string would have bucketed by UTC: a 02:00 block in Asia/Kolkata
+     * is 20:30 UTC the day before, so it would have appeared on the wrong day.
+     * 'en-CA' formats as YYYY-MM-DD, which is what the day keys are.
+     */
+    const timezone = zone.rows[0]?.timezone ?? 'UTC';
+    const dayFormatter = new Intl.DateTimeFormat('en-CA', {
+      timeZone: timezone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    });
+    const localDayOf = (value: string | Date): string => dayFormatter.format(new Date(value));
 
     // Group blocks by calendar day so the client renders without regrouping.
     const dayKeys: string[] = [];
@@ -121,7 +142,7 @@ plannerRouter.get(
       from,
       to: end,
       days: dayKeys.map((date) => {
-        const dayBlocks = blocks.rows.filter((b) => b.startsAt.slice(0, 10) === date);
+        const dayBlocks = blocks.rows.filter((b) => localDayOf(b.startsAt) === date);
         const byCategory = new Map<PlannerCategory, number>();
         for (const b of dayBlocks) {
           byCategory.set(b.category, (byCategory.get(b.category) ?? 0) + b.durationMinutes);

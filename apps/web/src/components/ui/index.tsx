@@ -6,7 +6,7 @@
  * preset are the Material-3 names Stitch emits. Keep them in step: a visual
  * tweak belongs in the token preset, not inlined per screen.
  */
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 
 export function cx(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(' ');
@@ -429,6 +429,28 @@ export function Sheet({
   children: ReactNode;
   footer?: ReactNode;
 }) {
+  /**
+   * Close on Escape, and stop the page behind from scrolling while open.
+   *
+   * The drawer had neither. Without the key handler there was no way to
+   * dismiss it from the keyboard -- the only close affordances were a
+   * backdrop click and an X -- and that backdrop covers the whole viewport,
+   * so a sheet left open silently swallowed every click on the app behind it.
+   */
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [open, onClose]);
+
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[60] flex items-end md:items-stretch md:justify-end">

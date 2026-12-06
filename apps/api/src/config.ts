@@ -165,10 +165,31 @@ function load(): Config {
   return {
     ...env,
     isProd: env.NODE_ENV === 'production',
-    corsOrigins: env.CORS_ORIGINS.split(',')
-      .map((s) => s.trim())
-      .filter(Boolean),
+    corsOrigins: expandLoopback(
+      env.CORS_ORIGINS.split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+    ),
   };
+}
+
+/**
+ * Accept both loopback spellings of any configured localhost origin.
+ *
+ * `http://localhost:5173` and `http://127.0.0.1:5173` are the same server,
+ * but they are different Origins, so configuring one and browsing the other
+ * gets every request rejected -- and because Vite proxies `/api`, the failure
+ * surfaces as a 500 from the API rather than a recognisable CORS message in
+ * the browser. Only loopback is expanded; a real hostname is left exactly as
+ * configured, so this cannot widen a production allowlist.
+ */
+function expandLoopback(origins: string[]): string[] {
+  const out = new Set(origins);
+  for (const origin of origins) {
+    if (origin.includes('//localhost')) out.add(origin.replace('//localhost', '//127.0.0.1'));
+    if (origin.includes('//127.0.0.1')) out.add(origin.replace('//127.0.0.1', '//localhost'));
+  }
+  return [...out];
 }
 
 export const config = load();

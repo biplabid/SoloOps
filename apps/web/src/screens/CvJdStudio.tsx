@@ -140,8 +140,12 @@ export function CvJdStudio() {
           >
             <option value="">Paste a JD manually{'…'}</option>
             {(jobsQuery.data?.items ?? []).map((job) => (
-              <option key={job.id} value={job.id}>
+              // An opportunity with no stored JD cannot be tailored against;
+              // the API rejects it. Saying so in the option is kinder than
+              // letting the user pick it and fail on submit.
+              <option key={job.id} value={job.id} disabled={!job.jdText}>
                 {job.company} {'—'} {job.role}
+                {job.jdText ? '' : '  (no JD on file)'}
               </option>
             ))}
           </select>
