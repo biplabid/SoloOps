@@ -1,0 +1,39 @@
+# Builds the SoloOps API image.
+#
+# The Dockerfile lives at apps/api/Dockerfile but MUST be built with the
+# repository root as its context: it copies package-lock.json and the
+# packages/shared + packages/tokens workspaces so npm can resolve the
+# workspace dependencies. A Cloud Build trigger of type "Dockerfile" cannot
+# express that -- its "Dockerfile directory" doubles as the build context --
+# which is why this file exists.
+substitutions:
+  _REGION: us-east1
+  _REPO: soloops
+  _IMAGE: api
+  # Overridden to $SHORT_SHA by the trigger. Defaults to "latest" so a manual
+  # `gcloud builds submit` works too: SHORT_SHA is empty outside a trigger,
+  # which would produce the invalid tag "image:".
+  _TAG: latest
+
+steps:
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --file=apps/api/Dockerfile
+      - --tag=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE}:${_TAG}
+      - --tag=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE}:latest
+      # The final positional argument is the build context: the repo root.
+      - .
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE}:${_TAG}
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE}:latest
+
+options:
+  # Required when the build runs as a user-specified service account and no
+  # logs bucket is configured; without it the build fails before it starts.
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8
+
+timeout: 1200s
