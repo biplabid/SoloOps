@@ -49,7 +49,9 @@ export function createApp() {
               imgSrc: ["'self'", 'data:', 'blob:'],
               connectSrc: ["'self'"],
               objectSrc: ["'none'"],
-              frameAncestors: ["'none'"],
+              // 'self', not 'none': the SPA frames its own Field Manual
+              // (/manual/) on the /guide screen. Other origins still cannot.
+              frameAncestors: ["'self'"],
             }
           : { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
       },
@@ -144,16 +146,19 @@ export function createApp() {
 
   if (serveWeb) {
     // Vite fingerprints everything under /assets, so those are immutable.
-    // index.html must never be cached or a deploy serves stale asset refs.
+    // Everything else keeps a stable name across deploys (index.html, the
+    // Field Manual under /manual/, brand icons) and must revalidate, or an
+    // updated file would be served stale for a year.
+    const fingerprinted = join(webRoot, 'assets');
     app.use(
       express.static(webRoot, {
         index: false,
         setHeaders(res, filePath) {
           res.setHeader(
             'Cache-Control',
-            filePath.endsWith('index.html')
-              ? 'no-cache'
-              : 'public, max-age=31536000, immutable',
+            filePath.startsWith(fingerprinted)
+              ? 'public, max-age=31536000, immutable'
+              : 'no-cache',
           );
         },
       }),

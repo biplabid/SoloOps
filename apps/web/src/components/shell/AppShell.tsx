@@ -146,7 +146,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   SoloOps
                 </span>
                 <span className="font-label-ui text-label-ui text-on-surface-variant uppercase tracking-wider truncate">
-                  {active?.subtitle ?? 'Command Overview'}
+                  {pathname.startsWith('/guide') ? 'Field Manual' : (active?.subtitle ?? 'Command Overview')}
                 </span>
               </div>
             </div>
@@ -154,6 +154,21 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="flex items-center gap-space-xs">
               <QuickAdd />
               <CurrencyToggle />
+              <NavLink
+                to="/guide"
+                aria-label="Field Manual"
+                title="Field Manual"
+                className={({ isActive }) =>
+                  cx(
+                    'w-8 h-8 rounded-lg flex items-center justify-center transition-colors',
+                    isActive
+                      ? 'bg-primary-container/10 text-primary'
+                      : 'text-on-surface-variant hover:bg-surface-container-low',
+                  )
+                }
+              >
+                <Icon name="help" size={20} />
+              </NavLink>
               <NotificationsMenu />
               <UserMenu />
             </div>
@@ -223,6 +238,20 @@ function SideNav({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
       </div>
 
       <div className={cx('py-space-md shrink-0', collapsed ? 'px-space-sm' : 'px-space-lg')}>
+        <NavLink
+          to="/guide"
+          title={collapsed ? 'Field Manual' : undefined}
+          className={({ isActive }) =>
+            cx(
+              'mb-1 flex w-full items-center gap-space-sm rounded-lg py-2 transition-colors font-body-sm text-body-sm',
+              collapsed ? 'justify-center' : 'px-space-sm',
+              isActive ? 'bg-white/10 text-white font-semibold' : 'text-white/60 hover:bg-white/5 hover:text-white',
+            )
+          }
+        >
+          <Icon name="menu_book" size={18} />
+          {!collapsed ? <span>Field Manual</span> : <span className="sr-only">Field Manual</span>}
+        </NavLink>
         <button
           type="button"
           onClick={onToggle}

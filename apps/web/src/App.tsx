@@ -7,6 +7,7 @@ import { Pipeline } from './screens/Pipeline.tsx';
 import { Planner } from './screens/Planner.tsx';
 import { Finance } from './screens/Finance.tsx';
 import { TaxVault } from './screens/TaxVault.tsx';
+import { Guide } from './screens/Guide.tsx';
 
 export function App() {
   return (
@@ -19,6 +20,7 @@ export function App() {
           <Route path="/planner" element={<Planner />} />
           <Route path="/finance" element={<Finance />} />
           <Route path="/tax" element={<TaxVault />} />
+          <Route path="/guide" element={<Guide />} />
           {/* The vault used to live under /finance; keep old links working. */}
           <Route path="/finance/tax" element={<Navigate to="/tax" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />

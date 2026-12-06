@@ -245,6 +245,22 @@ database; `/api/health/ready` is the readiness probe and does.
 
 ---
 
+## Field Manual (user guide)
+
+The user guide lives at `apps/web/public/manual/` (`index.html` + `manual.js`)
+and ships with the web build. The app shows it on `/guide` (header `?` button
+and the **Field Manual** link in the rail); it is also served standalone at
+`/manual/index.html`. It is the single source for the published Claude
+artifact too.
+
+Treat it as a running manual: in the same change as any user-visible feature,
+update the affected workflow or screen section, add a dated entry under
+**What's new**, and bump the edition date in the hero and footer. The page is
+static, so it must keep its script in `manual.js` (the CSP is
+`script-src 'self'`; inline scripts are blocked).
+
+---
+
 ## Re-syncing from Stitch
 
 `npm run tokens:sync` calls the Stitch MCP server over HTTP and rewrites
