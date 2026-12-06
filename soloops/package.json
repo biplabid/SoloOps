@@ -1,0 +1,12 @@
+{
+  "name": "soloops",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "build": "npm run build -w @soloops/web && npm run build -w @soloops/api",
+    "typecheck": "npm run typecheck -w @soloops/api && npm run typecheck -w @soloops/web",
+    "dev:api": "npm run dev -w @soloops/api",
+    "dev:web": "npm run dev -w @soloops/web"
+  }
+}

@@ -1,0 +1,15 @@
+# What NOT to upload to Cloud Build. Without this file gcloud falls back to
+# .gitignore, which does not cover the stray copies below.
+.git/
+.gitignore
+node_modules/
+**/node_modules/
+**/dist/
+# A second extracted copy of the project; not the source of truth.
+soloops/
+soloops.zip
+# Design exports and local scratch.
+stitch_soloops_freelance_command_center/
+*.log
+.env
+**/.env

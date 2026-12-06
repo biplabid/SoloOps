@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
@@ -13,6 +15,15 @@ import { jobsRouter } from './routes/jobs.ts';
 import { plannerRouter } from './routes/planner.ts';
 import { taxRouter } from './routes/tax.ts';
 
+/**
+ * The built web client, copied to /app/web by the Dockerfile and therefore
+ * one level up from dist/. Absent when the API runs on its own (npm run dev,
+ * or an API-only image), in which case every static concern below is skipped
+ * and the server behaves exactly as it did before.
+ */
+const webRoot = resolve(import.meta.dirname, '../web');
+const serveWeb = existsSync(join(webRoot, 'index.html'));
+
 export function createApp() {
   const app = express();
 
@@ -23,8 +34,24 @@ export function createApp() {
   app.use(requestId());
   app.use(
     helmet({
-      // The API serves JSON only, so a restrictive CSP costs nothing.
-      contentSecurityPolicy: { directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] } },
+      // Serving JSON alone, a deny-all CSP costs nothing. Once the SPA is in
+      // the same origin that policy would block its own bundle, so it widens
+      // to exactly what the client loads: its scripts, Google Fonts, inline
+      // styles (Tailwind injects them) and same-origin XHR.
+      contentSecurityPolicy: {
+        directives: serveWeb
+          ? {
+              defaultSrc: ["'self'"],
+              scriptSrc: ["'self'"],
+              styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+              fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+              imgSrc: ["'self'", 'data:', 'blob:'],
+              connectSrc: ["'self'"],
+              objectSrc: ["'none'"],
+              frameAncestors: ["'none'"],
+            }
+          : { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
+      },
       crossOriginResourcePolicy: { policy: 'same-site' },
     }),
   );
@@ -108,6 +135,32 @@ export function createApp() {
   app.use('/api/tax', taxRouter);
   app.use('/api/documents', documentsRouter);
   app.use('/api/drive', driveRouter);
+
+  if (serveWeb) {
+    // Vite fingerprints everything under /assets, so those are immutable.
+    // index.html must never be cached or a deploy serves stale asset refs.
+    app.use(
+      express.static(webRoot, {
+        index: false,
+        setHeaders(res, filePath) {
+          res.setHeader(
+            'Cache-Control',
+            filePath.endsWith('index.html')
+              ? 'no-cache'
+              : 'public, max-age=31536000, immutable',
+          );
+        },
+      }),
+    );
+
+    // Client-side routing: any GET that is not an API call and did not match
+    // a file is a deep link (/pipeline, /tax, ...) and gets the shell. Scoped
+    // to GET so a mistyped POST still returns a JSON 404 rather than HTML.
+    app.use((req, res, next) => {
+      if (req.method !== 'GET' || req.path.startsWith('/api/')) return next();
+      res.sendFile(join(webRoot, 'index.html'));
+    });
+  }
 
   app.use(notFoundHandler());
   app.use(errorHandler());

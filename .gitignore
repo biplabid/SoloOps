@@ -13,3 +13,6 @@ apps/api/dist/
 .mcp.json
 .mcp.json.bak
 *.bak
+
+# Web build copied in by the Dockerfile; never committed.
+apps/api/web/
