@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SoloOps">
+  <title>SoloOps</title>
+  <defs>
+    <linearGradient id="f-field" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4338ca"/><stop offset="1" stop-color="#171c3a"/>
+    </linearGradient>
+    <linearGradient id="f-bolt" x1="36" y1="10" x2="26" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e0e7ff"/><stop offset="0.5" stop-color="#a5b4fc"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#f-field)"/>
+  <path d="M37.2 9.5 L18.6 34.4 a1.4 1.4 0 0 0 1.1 2.2 h8.1 L25.4 54 a0.6 0.6 0 0 0 1.1 0.4 L45.6 29 a1.4 1.4 0 0 0 -1.1 -2.2 h-8.2 L38.4 10 a0.6 0.6 0 0 0 -1.2 -0.5 Z" fill="url(#f-bolt)"/>
+</svg>

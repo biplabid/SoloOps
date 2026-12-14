@@ -1,0 +1,25 @@
+@import '@soloops/tokens/tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-surface font-body-md text-body-md text-on-surface antialiased;
+    overscroll-behavior-y: none;
+  }
+  /* Material Symbols ships as a variable font; without this the glyph names
+     flash as text before the font loads. */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    font-family: 'Material Symbols Outlined', sans-serif;
+    user-select: none;
+  }
+  /* Visible focus for keyboard users without a ring on mouse clicks. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-container ring-offset-2 ring-offset-surface;
+  }
+}

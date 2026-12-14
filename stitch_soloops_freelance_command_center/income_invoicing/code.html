@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-fixed": "#dae2fd", "surface": "#f8f9ff", "surface-container-low": "#eff4ff", "error": "#ba1a1a", "on-primary-container": "#dad7ff", "on-secondary-container": "#5c647a", "on-surface-variant": "#464555", "on-tertiary-container": "#67f4b7", "surface-tint": "#4d44e3", "surface-container": "#e5eeff", "on-primary-fixed-variant": "#3323cc", "surface-bright": "#f8f9ff", "primary": "#3525cd", "on-error-container": "#93000a", "on-secondary": "#ffffff", "error-container": "#ffdad6", "inverse-surface": "#213145", "background": "#f8f9ff", "outline-variant": "#c7c4d8", "on-secondary-fixed": "#131b2e", "on-tertiary": "#ffffff", "primary-fixed-dim": "#c3c0ff", "surface-dim": "#cbdbf5", "on-surface": "#0b1c30", "tertiary-container": "#006e4b", "on-secondary-fixed-variant": "#3f465c", "inverse-primary": "#c3c0ff", "outline": "#777587", "on-primary": "#ffffff", "tertiary": "#005338", "on-background": "#0b1c30", "secondary-container": "#dae2fd", "tertiary-fixed-dim": "#4edea3", "on-primary-fixed": "#0f0069", "on-error": "#ffffff", "inverse-on-surface": "#eaf1ff", "surface-container-high": "#dce9ff", "surface-container-highest": "#d3e4fe", "on-tertiary-fixed-variant": "#005236", "surface-variant": "#d3e4fe", "secondary-fixed-dim": "#bec6e0", "surface-container-lowest": "#ffffff", "tertiary-fixed": "#6ffbbe", "primary-fixed": "#e2dfff", "primary-container": "#4f46e5", "secondary": "#565e74", "on-tertiary-fixed": "#002113" }, borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, spacing: { "space-xl": "1.5rem", "margin-desktop": "1.5rem", "gutter-desktop": "1.25rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "0.75rem", "margin": "1rem", "gutter": "1rem", "space-lg": "1rem" }, fontFamily: { "headline-lg": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "metric-display-mobile": ["JetBrains Mono"], "body-sm": ["Inter"], "metric-display": ["JetBrains Mono"], "headline-md": ["Plus Jakarta Sans"], "label-mono-md": ["JetBrains Mono"], "label-mono-xs": ["JetBrains Mono"], "label-ui": ["Inter"], "body-md": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"] }, fontSize: { "headline-lg": ["22px", { lineHeight: "28px", fontWeight: "600" }], "headline-xl": ["30px", { lineHeight: "38px", fontWeight: "700" }], "body-lg": ["15px", { lineHeight: "22px", fontWeight: "400" }], "metric-display-mobile": ["20px", { lineHeight: "26px", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "metric-display": ["26px", { lineHeight: "32px", fontWeight: "600" }], "headline-md": ["18px", { lineHeight: "24px", fontWeight: "600" }], "label-mono-md": ["12px", { lineHeight: "16px", fontWeight: "500" }], "label-mono-xs": ["10px", { lineHeight: "12px", fontWeight: "500" }], "label-ui": ["11px", { lineHeight: "14px", fontWeight: "600" }], "body-md": ["13px", { lineHeight: "18px", fontWeight: "400" }], "headline-xl-mobile": ["24px", { lineHeight: "32px", fontWeight: "700" }] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="SoloOps Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBoepbvugr8hF1tP1Nyh4PlwWqrgc0dMDvyWYqPYydVt0UBctq3UhWheWxktFSuf6RF4iyP5mANta4CUqFBZSDAqkUIeAZFQVUVo63CyyGYENog3qAs16Ky0VI92YkJpEF1CmKVHM7p5mMCRzRZPpr37Uvzr9fuUsv3-GkBbqiVhDyH_q8CRrBgHl8bqWNKma_kn3q6pKrSyqSf05DX2R1TY-T4FpZKGTauge3u4jLj"/><div class="flex flex-col truncate"><span class="font-headline-md text-headline-md tracking-tight text-on-surface truncate">SoloOps</span><span class="font-label-ui text-label-ui text-on-surface-variant uppercase tracking-wider truncate">Finance Vault</span></div></div><div class="flex items-center gap-space-xs"><div class="inline-flex items-center bg-surface-container rounded-lg p-0.5" role="group"><button class="px-1.5 py-0.5 rounded-lg bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.06)] font-label-mono-xs text-label-mono-xs font-semibold text-primary transition-all" type="button">USD $</button><button class="px-1.5 py-0.5 rounded-lg font-label-mono-xs text-label-mono-xs text-on-surface-variant hover:text-on-surface transition-all" type="button">INR ₹</button></div><button class="h-8 px-space-sm bg-primary-container text-on-primary rounded-lg font-body-md text-body-md font-medium flex items-center gap-1 shadow-[0_1px_4px_rgba(79,70,229,0.25)] hover:opacity-95 transition-opacity" type="button"><span class="material-symbols-outlined text-[16px]">add</span><span class="font-label-ui text-label-ui uppercase tracking-wide">New</span></button><button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-error rounded-full"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-8 space-y-space-md">
+<!-- Interactive Segment Bar / Header Micro-Bar -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-surface-container-high text-primary">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</span>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md tracking-tight text-on-surface">Income &amp; FX Ledger</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">FY 2024-25 Cross-Border Vault</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-low px-2 py-1 rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-medium">FX Live: 84.18</span>
+</div>
+</div>
+<!-- Financial Summary Strip (Horizontal Snap Scroller) -->
+<div class="flex gap-space-sm overflow-x-auto pb-1 -mx-margin px-margin scrollbar-none snap-x snap-mandatory">
+<!-- Metric Pill 1: Total Billed -->
+<div class="snap-start shrink-0 w-[240px] bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface-variant">Total Billed (FY)</span>
+<span class="material-symbols-outlined text-[16px] text-primary">trending_up</span>
+</div>
+<div class="font-metric-display-mobile text-metric-display-mobile tracking-tight text-on-surface font-semibold">
+        $38,400
+      </div>
+<div class="mt-1 flex items-center justify-between font-label-mono-xs text-label-mono-xs text-on-surface-variant">
+<span>Eqv. ₹32,25,600</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-secondary-container">12 Invoices</span>
+</div>
+</div>
+<!-- Metric Pill 2: Collected (INR) -->
+<div class="snap-start shrink-0 w-[240px] bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface-variant">Collected (INR)</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+</div>
+<div class="font-metric-display-mobile text-metric-display-mobile tracking-tight text-tertiary font-semibold">
+        ₹26,88,000
+      </div>
+<div class="mt-1 flex items-center justify-between font-label-mono-xs text-label-mono-xs text-on-surface-variant">
+<span>$32,000 realized</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-semibold">83.3% settled</span>
+</div>
+</div>
+<!-- Metric Pill 3: Outstanding / Pending -->
+<div class="snap-start shrink-0 w-[240px] bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface-variant">Outstanding</span>
+<span class="material-symbols-outlined text-[16px] text-error">warning</span>
+</div>
+<div class="font-metric-display-mobile text-metric-display-mobile tracking-tight text-on-surface font-semibold flex items-center gap-1.5">
+<span>$6,400</span>
+<span class="font-label-mono-xs text-label-mono-xs font-normal text-on-surface-variant">(₹5,37,600)</span>
+</div>
+<div class="mt-1 flex items-center justify-between font-label-mono-xs text-label-mono-xs">
+<span class="text-error font-medium">1 Due in 3d • 1 Follow-up</span>
+<span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container">Unrealized</span>
+</div>
+</div>
+<!-- Metric Pill 4: Realized FX Gain -->
+<div class="snap-start shrink-0 w-[240px] bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface-variant">Realized FX Gain</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">currency_exchange</span>
+</div>
+<div class="font-metric-display-mobile text-metric-display-mobile tracking-tight text-tertiary font-semibold">
+        +₹42,800
+      </div>
+<div class="mt-1 flex items-center justify-between font-label-mono-xs text-label-mono-xs text-on-surface-variant">
+<span>Avg. Rate ₹84.10 / $</span>
+<span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container">+1.3% Alpha</span>
+</div>
+</div>
+</div>
+<!-- Operational Flow Chart Card (Visual Delight) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">account_balance</span>
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface-variant">Foreign Remittance Pipeline</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-primary font-medium">Nostro • EEFC Auto</span>
+</div>
+<!-- Mini Pipeline Stepper -->
+<div class="grid grid-cols-4 gap-1 text-center py-1">
+<div class="flex flex-col items-center bg-surface-container-low p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-primary">send</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface mt-0.5 font-medium">Invoice</span>
+<span class="font-label-mono-xs text-[9px] text-on-surface-variant">$38.4k</span>
+</div>
+<div class="flex flex-col items-center bg-surface-container-low p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-primary">sync_alt</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface mt-0.5 font-medium">SWIFT</span>
+<span class="font-label-mono-xs text-[9px] text-on-surface-variant">Direct</span>
+</div>
+<div class="flex flex-col items-center bg-surface-container-low p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-tertiary">currency_rupee</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface mt-0.5 font-medium">Converted</span>
+<span class="font-label-mono-xs text-[9px] text-tertiary">₹26.88L</span>
+</div>
+<div class="flex flex-col items-center bg-surface-container-low p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface mt-0.5 font-medium">FIRC/BRC</span>
+<span class="font-label-mono-xs text-[9px] text-primary">Compliant</span>
+</div>
+</div>
+</div>
+<!-- Quick Actions Bar -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<button class="flex-1 h-9 px-space-sm bg-primary text-on-primary rounded-lg font-body-md text-body-md font-medium flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-transform" id="btn-create-inv" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>+ Create Invoice</span>
+</button>
+<button class="flex-1 h-9 px-space-sm bg-surface-container-lowest text-on-surface rounded-lg font-body-md text-body-md font-medium flex items-center justify-center gap-1.5 shadow-sm hover:bg-surface-container-low active:scale-[0.98] transition-all" id="btn-record-fx" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">price_change</span>
+<span class="truncate">Record Payment &amp; FX</span>
+</button>
+</div>
+<!-- Client Filter & Search Strip -->
+<div class="flex items-center gap-space-xs mt-1">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[16px]">search</span>
+<input class="w-full h-8 pl-8 pr-2 bg-surface-container-lowest rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-low shadow-sm transition-colors" placeholder="Search client, invoice #, FIRC ID..." type="text"/>
+</div>
+<button class="h-8 px-2.5 bg-surface-container-lowest text-on-surface-variant rounded-lg font-label-mono-xs text-label-mono-xs flex items-center gap-1 shadow-sm shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+<span>All Clients</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+<button class="h-8 w-8 bg-surface-container-lowest text-on-surface-variant rounded-lg flex items-center justify-center shadow-sm shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Ledger Card List Header -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-md text-headline-md tracking-tight text-on-surface">Recent Ledgers</span>
+<span class="font-label-mono-xs text-label-mono-xs bg-surface-container text-on-secondary-container px-1.5 py-0.5 rounded-full">3 Active</span>
+</div>
+<button class="font-label-mono-xs text-label-mono-xs text-primary font-medium hover:underline flex items-center gap-0.5">
+<span>Export CSV</span>
+<span class="material-symbols-outlined text-[14px]">file_download</span>
+</button>
+</div>
+<!-- Invoice Ledger Items -->
+<div class="flex flex-col space-y-space-sm" id="ledger-container">
+<!-- Invoice #INV-2024-018 (Clickable to preview sheet) -->
+<div class="invoice-item-trigger bg-surface-container-lowest rounded-xl p-space-md shadow-sm active:bg-surface-container-low transition-colors cursor-pointer" data-amt="$4,800.00 USD" data-client="Acme Corp Inc (US)" data-desc="Monthly Engineering Retainer (Nov 2024)" data-firc="FIRC Issued" data-fx="84.25" data-id="INV-2024-018" data-inr="₹4,04,400 INR" data-status="PAID">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary font-label-mono-md text-label-mono-md font-semibold shrink-0">
+            AC
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">Acme Corp Inc (US)</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-medium">#INV-2024-018</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Retainer (Nov 2024) • Distributed Systems</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-label-mono-md text-label-mono-md text-on-surface font-semibold tracking-tight">$4,800.00 USD</div>
+<div class="font-label-mono-xs text-label-mono-xs text-tertiary font-medium">Rate: 84.25 → ₹4,04,400</div>
+</div>
+</div>
+<!-- Badges & Verification Row -->
+<div class="mt-3 pt-2.5 bg-surface-container-low/40 rounded-lg p-2 flex items-center justify-between">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-mono-xs text-label-mono-xs font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            PAID
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-mono-xs text-label-mono-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">verified_user</span>
+            FIRC Issued
+          </span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-mono-xs text-label-mono-xs">
+<span>Settled 18 Nov</span>
+<span class="material-symbols-outlined text-[16px] text-primary">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Invoice #INV-2024-019 -->
+<div class="invoice-item-trigger bg-surface-container-lowest rounded-xl p-space-md shadow-sm active:bg-surface-container-low transition-colors cursor-pointer" data-amt="$1,600.00 USD" data-client="Fintech Labs LLC" data-desc="Milestone 2: Multi-Region Cloud Migration" data-firc="Pending Inward" data-fx="84.00 (Est)" data-id="INV-2024-019" data-inr="₹1,34,400 INR" data-status="PENDING">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary font-label-mono-md text-label-mono-md font-semibold shrink-0">
+            FL
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">Fintech Labs LLC</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-medium">#INV-2024-019</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Milestone 2 (Cloud Migration)</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-label-mono-md text-label-mono-md text-on-surface font-semibold tracking-tight">$1,600.00 USD</div>
+<div class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-medium">Est. 84.00 → ₹1,34,400</div>
+</div>
+</div>
+<!-- Badges & Verification Row -->
+<div class="mt-3 pt-2.5 bg-surface-container-low/40 rounded-lg p-2 flex items-center justify-between">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-mono-xs text-label-mono-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+            Pending (Due in 3d)
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-secondary-container font-label-mono-xs text-label-mono-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">hourglass_empty</span>
+            Pending Inward
+          </span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-mono-xs text-label-mono-xs">
+<span>Net 15</span>
+<span class="material-symbols-outlined text-[16px] text-primary">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Invoice #INV-2024-017 -->
+<div class="invoice-item-trigger bg-surface-container-lowest rounded-xl p-space-md shadow-sm active:bg-surface-container-low transition-colors cursor-pointer" data-amt="$3,400.00 USD" data-client="Synthetix Global" data-desc="Hourly Consulting (40 hrs @ $85/hr)" data-firc="FIRC Downloaded" data-fx="83.90" data-id="INV-2024-017" data-inr="₹2,85,260 INR" data-status="PAID">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary font-label-mono-md text-label-mono-md font-semibold shrink-0">
+            SG
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">Synthetix Global</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-medium">#INV-2024-017</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Hourly (40 hrs @ $85/hr) • Q4 Tech Advisory</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-label-mono-md text-label-mono-md text-on-surface font-semibold tracking-tight">$3,400.00 USD</div>
+<div class="font-label-mono-xs text-label-mono-xs text-tertiary font-medium">Rate: 83.90 → ₹2,85,260</div>
+</div>
+</div>
+<!-- Badges & Verification Row -->
+<div class="mt-3 pt-2.5 bg-surface-container-low/40 rounded-lg p-2 flex items-center justify-between">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-mono-xs text-label-mono-xs font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            PAID
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-mono-xs text-label-mono-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">download_done</span>
+            FIRC Downloaded
+          </span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-mono-xs text-label-mono-xs">
+<span>Settled 04 Nov</span>
+<span class="material-symbols-outlined text-[16px] text-primary">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Remittance Bank Verification Strip (Executive Assurance) -->
+<div class="bg-surface-container rounded-xl p-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-semibold text-on-surface truncate">ICICI Bank EEFC Account linked</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant truncate">SWIFT: ICICINBBCTS • LUT Exemption Active</span>
+</div>
+</div>
+<span class="font-label-ui text-label-ui px-2 py-1 rounded bg-surface-container-lowest text-primary uppercase font-bold shrink-0">0% GST</span>
+</div>
+<!-- SLIDE-OVER DRAWER / BOTTOM SHEET PREVIEW MODAL -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm hidden flex items-end justify-center transition-opacity duration-300" id="drawer-backdrop">
+<!-- Sheet Container -->
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-t-2xl shadow-xl flex flex-col max-h-[85vh] overflow-hidden transform translate-y-full transition-transform duration-300" id="drawer-panel">
+<!-- Drawer Grabber & Header -->
+<div class="pt-3 px-space-md pb-2 border-b border-surface-container-low flex flex-col">
+<div class="w-10 h-1 bg-surface-container-highest rounded-full mx-auto mb-3"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-mono-xs text-label-mono-xs font-semibold text-primary" id="modal-inv-id">INV-2024-018</span>
+<span class="font-headline-md text-headline-md text-on-surface font-semibold" id="modal-inv-client">Acme Corp Inc (US)</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface" id="btn-close-drawer" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Drawer Scrollable Content -->
+<div class="overflow-y-auto p-space-md space-y-space-md">
+<!-- Amount Hero Banner -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface-variant">Foreign Amount</span>
+<span class="font-metric-display text-metric-display text-on-surface font-bold" id="modal-inv-amt">$4,800.00 USD</span>
+<span class="font-label-mono-xs text-label-mono-xs text-tertiary mt-0.5" id="modal-inv-inr">Realized: ₹4,04,400 INR (Rate 84.25)</span>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-mono-xs text-label-mono-xs font-bold" id="modal-inv-status">PAID</span>
+<span class="font-label-mono-xs text-[10px] text-on-surface-variant">Value Date: 18 Nov</span>
+</div>
+</div>
+<!-- Consulting Itemized Line Items -->
+<div class="bg-surface rounded-xl p-space-md space-y-space-xs">
+<div class="flex items-center justify-between text-on-surface-variant font-label-ui text-label-ui uppercase tracking-wider">
+<span>Description / Milestone</span>
+<span>Subtotal</span>
+</div>
+<div class="py-1 flex items-start justify-between">
+<div class="flex flex-col min-w-0 pr-2">
+<span class="font-body-md text-body-md font-semibold text-on-surface" id="modal-inv-desc">Distributed Systems Architecture Consulting</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">160 hrs monthly allocation • SAC: 998314</span>
+</div>
+<span class="font-label-mono-md text-label-mono-md font-semibold text-on-surface shrink-0">$4,800.00</span>
+</div>
+<div class="pt-2 flex items-center justify-between font-label-mono-xs text-label-mono-xs text-on-surface-variant">
+<span>Integrated GST (Zero Rated under LUT)</span>
+<span>$0.00</span>
+</div>
+</div>
+<!-- Wire / Correspondent Bank Routing (Technical Precision) -->
+<div class="bg-surface rounded-xl p-space-md space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface-variant">SWIFT &amp; Intermediary Instructions</span>
+<span class="material-symbols-outlined text-[16px] text-primary">lock</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-on-surface">
+<div class="p-2 bg-surface-container-lowest rounded-lg">
+<span class="font-label-mono-xs text-[10px] text-on-surface-variant block">Intermediary Bank</span>
+<span class="font-label-mono-xs text-label-mono-xs font-semibold block truncate">JPMorgan Chase NY</span>
+<span class="font-label-mono-xs text-[10px] text-on-surface-variant">SWIFT: CHASUS33</span>
+</div>
+<div class="p-2 bg-surface-container-lowest rounded-lg">
+<span class="font-label-mono-xs text-[10px] text-on-surface-variant block">Beneficiary Account</span>
+<span class="font-label-mono-xs text-label-mono-xs font-semibold block truncate">000405018992</span>
+<span class="font-label-mono-xs text-[10px] text-on-surface-variant">ICICI Bank India</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 p-2 bg-surface-container-low rounded-lg text-on-surface-variant font-label-mono-xs text-[11px]">
+<span class="material-symbols-outlined text-[15px] text-primary">info</span>
+<span>Purpose Code: P0802 (Software Consultancy Services)</span>
+</div>
+</div>
+<!-- Compliance & FIRC Strip -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">task_alt</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">e-FIRC Certified</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Ref: FIRC-2024-88914-IN</span>
+</div>
+</div>
+<button class="h-7 px-2 bg-surface-container-lowest text-primary rounded font-label-mono-xs text-label-mono-xs font-medium flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[14px]">download</span>
+<span>PDF</span>
+</button>
+</div>
+</div>
+<!-- Drawer Bottom Action Footer -->
+<div class="p-space-md bg-surface-container-lowest border-t border-surface-container-low flex items-center gap-space-xs">
+<button class="flex-1 h-9 bg-primary text-on-primary rounded-lg font-body-md text-body-md font-medium flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98]" id="btn-modal-record" type="button">
+<span class="material-symbols-outlined text-[18px]">currency_exchange</span>
+<span>Mark Paid &amp; FX Rate</span>
+</button>
+<button class="h-9 px-3 bg-surface-container-low text-on-surface rounded-lg font-body-md text-body-md font-medium flex items-center justify-center gap-1 hover:bg-surface-container active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>PDF</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-2 rounded-full font-label-mono-xs text-label-mono-xs shadow-lg flex items-center gap-2 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300" id="toast">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed">check_circle</span>
+<span id="toast-text">Invoice ledger updated</span>
+</div>
+</div>
+<script>
+  (function() {
+    const triggers = document.querySelectorAll('.invoice-item-trigger');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const panel = document.getElementById('drawer-panel');
+    const closeBtn = document.getElementById('btn-close-drawer');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+
+    const modalId = document.getElementById('modal-inv-id');
+    const modalClient = document.getElementById('modal-inv-client');
+    const modalAmt = document.getElementById('modal-inv-amt');
+    const modalInr = document.getElementById('modal-inv-inr');
+    const modalDesc = document.getElementById('modal-inv-desc');
+    const modalStatus = document.getElementById('modal-inv-status');
+
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toast.classList.remove('translate-y-10', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-10', 'opacity-0');
+      }, 2500);
+    }
+
+    function openDrawer(data) {
+      modalId.textContent = '#' + data.id;
+      modalClient.textContent = data.client;
+      modalAmt.textContent = data.amt;
+      modalInr.textContent = 'Realized: ' + data.inr + ' (Rate ' + data.fx + ')';
+      modalDesc.textContent = data.desc;
+      modalStatus.textContent = data.status;
+
+      backdrop.classList.remove('hidden');
+      setTimeout(() => {
+        panel.classList.remove('translate-y-full');
+        panel.classList.add('translate-y-0');
+      }, 10);
+    }
+
+    function closeDrawer() {
+      panel.classList.remove('translate-y-0');
+      panel.classList.add('translate-y-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    triggers.forEach(item => {
+      item.addEventListener('click', () => {
+        openDrawer(item.dataset);
+      });
+    });
+
+    closeBtn.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeDrawer();
+    });
+
+    document.getElementById('btn-create-inv')?.addEventListener('click', () => {
+      showToast('Opening New Global Invoice Composer...');
+    });
+
+    document.getElementById('btn-record-fx')?.addEventListener('click', () => {
+      showToast('Nostro Realization: Fetching RBI Reference Rate...');
+    });
+
+    document.getElementById('btn-modal-record')?.addEventListener('click', () => {
+      closeDrawer();
+      showToast('Payment & Inward Remittance Certificate Recorded!');
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] text-on-surface-variant transition-colors" data-path="command-overview" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Command</span></a><a class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] text-on-surface-variant transition-colors" data-path="tailoring-studio" href="#"><span class="material-symbols-outlined text-[22px]">auto_awesome</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Studio</span></a><a class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] text-on-surface-variant transition-colors" data-path="pipeline-crm" href="#"><span class="material-symbols-outlined text-[22px]">view_kanban</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Pipeline</span></a><a class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] text-on-surface-variant transition-colors" data-path="work-planner" href="#"><span class="material-symbols-outlined text-[22px]">calendar_clock</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Planner</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] transition-colors text-primary-container font-semibold" data-path="finance-vault" href="#"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Finance</span></a></div></nav></body></html>

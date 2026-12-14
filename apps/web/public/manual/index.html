@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SoloOps Field Manual</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout: a sticky contents rail beside one reading column; workflows are
+     step lists paired with a schematic of the screen, pins matching steps.
+     Palette and type follow the SoloOps app's own design tokens. */
+  :root {
+    --ink:#141829; --ink-soft:#4a5068; --ink-faint:#6b7190;
+    --paper:#fbfaff; --card:#ffffff; --sunk:#f4f3fb;
+    --line:#e3e1f0; --line-soft:#efedf8;
+    --brand:#3525cd; --brand-lift:#6366f1; --brand-wash:#f0eeff; --on-brand:#ffffff;
+    --money:#0b8a60; --money-wash:#e8f8f1;
+    --caution:#a14a06; --caution-wash:#fff6e6;
+    --alert:#be123c; --alert-wash:#fff0f3;
+    --rail:#171c3a; --rail-ink:#d6daf8;
+    --display:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;
+    --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,'Cascadia Code',Consolas,monospace;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top,0px);
+    padding-bottom: env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink:#e9e8f5; --ink-soft:#a6abc6; --ink-faint:#868ca9;
+      --paper:#0b0e1a; --card:#141829; --sunk:#10142a;
+      --line:#272c45; --line-soft:#1d2236;
+      --brand:#a5b4fc; --brand-lift:#c7d2fe; --brand-wash:#1b1d3d; --on-brand:#0b0e1a;
+      --money:#34d399; --money-wash:#0d2e25;
+      --caution:#fbbf24; --caution-wash:#2e2410;
+      --alert:#fb7185; --alert-wash:#2e1019;
+      --rail:#0f1328; --rail-ink:#d6daf8;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink:#e9e8f5; --ink-soft:#a6abc6; --ink-faint:#868ca9;
+    --paper:#0b0e1a; --card:#141829; --sunk:#10142a;
+    --line:#272c45; --line-soft:#1d2236;
+    --brand:#a5b4fc; --brand-lift:#c7d2fe; --brand-wash:#1b1d3d; --on-brand:#0b0e1a;
+    --money:#34d399; --money-wash:#0d2e25;
+    --caution:#fbbf24; --caution-wash:#2e2410;
+    --alert:#fb7185; --alert-wash:#2e1019;
+    --rail:#0f1328; --rail-ink:#d6daf8;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: calc(env(safe-area-inset-top,0px) + 76px); scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--body); font-size: 16px; line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  [hidden] { display: none !important; }
+  img { max-width: 100%; }
+  a { color: var(--brand); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+  code, kbd {
+    font-family: var(--mono); font-size: .84em; background: var(--brand-wash); color: var(--brand);
+    padding: 1px 5px; border-radius: 4px; white-space: nowrap;
+  }
+  kbd { background: var(--sunk); color: var(--ink); border: 1px solid var(--line); border-bottom-width: 2px; }
+  strong { font-weight: 600; }
+  .gutter {
+    padding-left: max(16px, env(safe-area-inset-left,0px));
+    padding-right: max(16px, env(safe-area-inset-right,0px));
+  }
+
+  /* ---- hero ---- */
+  .hero {
+    margin-top: calc(-1 * env(safe-area-inset-top,0px));
+    padding-top: calc(env(safe-area-inset-top,0px) + 44px);
+    padding-bottom: 36px;
+    background:
+      radial-gradient(900px 320px at 8% -30%, rgba(99,102,241,.32), transparent 65%),
+      linear-gradient(160deg, #241f6b 0%, #171c3a 55%, #0f172a 100%);
+    color: #eef0ff;
+  }
+  .hero-inner { max-width: 1180px; margin: 0 auto; }
+  .brandrow { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .brandrow b { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.02em; color: #fff; }
+  .brandrow b i { font-style: normal; color: #a5b4fc; }
+  .edition {
+    margin-left: auto; font-family: var(--mono); font-size: 11px; letter-spacing: .04em;
+    padding: 5px 10px; border-radius: 999px; background: rgba(52,211,153,.14);
+    color: #8ff0c8; border: 1px solid rgba(52,211,153,.35); white-space: nowrap;
+  }
+  .hero h1 {
+    font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5.4vw, 3rem);
+    line-height: 1.06; letter-spacing: -.035em; margin: 0 0 14px; color: #fff; text-wrap: balance;
+  }
+  .standfirst { font-size: clamp(1rem, 2.2vw, 1.12rem); color: #c3c8ea; max-width: 62ch; margin: 0 0 24px; }
+  .jump { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; max-width: 900px; }
+  .jump a {
+    display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: #fff;
+    padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.15); transition: background .15s;
+  }
+  .jump a:hover { background: rgba(255,255,255,.13); }
+  .jump b { font-family: var(--display); font-size: 14.5px; }
+  .jump span { font-size: 12.5px; color: #bfc4e8; }
+
+  /* ---- sticky tool bar (search + mobile contents) ---- */
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top,0px);
+    z-index: 30; background: var(--paper);
+  }
+  .bar {
+    position: sticky; top: env(safe-area-inset-top,0px); z-index: 20;
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+  }
+  .bar-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding-block: 10px; }
+  .toc-btn {
+    display: none; align-items: center; gap: 6px; flex: none; cursor: pointer;
+    font: 500 13px var(--body); color: var(--ink); background: var(--card);
+    border: 1px solid var(--line); border-radius: 9px; padding: 7px 11px;
+  }
+  .search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; height: 38px; }
+  .search:focus-within { border-color: var(--brand); }
+  .search svg { flex: none; }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: 15px var(--body); }
+  .search input::placeholder { color: var(--ink-faint); }
+  #search-count { font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); white-space: nowrap; }
+  .bar .hint { font-size: 12px; color: var(--ink-faint); white-space: nowrap; }
+  #toc-toggle { position: absolute; opacity: 0; pointer-events: none; }
+
+  /* ---- frame ---- */
+  .frame { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 232px minmax(0,1fr); gap: 40px; }
+  .toc {
+    position: sticky; top: calc(env(safe-area-inset-top,0px) + 70px); align-self: start;
+    max-height: calc(100vh - 90px); overflow-y: auto; padding: 22px 0 40px; font-size: 13.5px;
+  }
+  .toc h4 { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 500; margin: 18px 0 6px; }
+  .toc h4:first-child { margin-top: 0; }
+  .toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+  .toc a { display: block; text-decoration: none; color: var(--ink-soft); padding: 5px 10px; border-radius: 7px; border-left: 2px solid transparent; }
+  .toc a:hover { background: var(--brand-wash); color: var(--brand); }
+  .toc a[aria-current="true"] { color: var(--brand); background: var(--brand-wash); border-left-color: var(--brand); font-weight: 600; }
+  .toc a .n { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin-right: 6px; }
+  main { min-width: 0; padding-bottom: 80px; }
+
+  @media (max-width: 900px) {
+    .frame { grid-template-columns: minmax(0,1fr); gap: 0; }
+    .toc-btn { display: inline-flex; }
+    .bar .hint { display: none; }
+    .toc {
+      position: fixed; z-index: 25; left: 0; right: 0; top: calc(env(safe-area-inset-top,0px) + 59px);
+      max-height: 70vh; background: var(--card); border-bottom: 1px solid var(--line);
+      box-shadow: 0 18px 40px rgba(15,23,42,.18); padding: 14px max(16px, env(safe-area-inset-right,0px)) 20px max(16px, env(safe-area-inset-left,0px));
+      display: none;
+    }
+    #toc-toggle:checked ~ .frame .toc { display: block; }
+  }
+
+  /* ---- type ---- */
+  section { padding-top: 48px; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .13em; text-transform: uppercase; color: var(--brand); margin: 0 0 8px; }
+  h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 3.4vw, 1.95rem); letter-spacing: -.026em; line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
+  h3 { font-family: var(--display); font-weight: 700; font-size: 1.08rem; letter-spacing: -.012em; margin: 28px 0 8px; text-wrap: balance; }
+  p { margin: 0 0 14px; max-width: 68ch; }
+  .lede { font-size: 1.05rem; color: var(--ink-soft); max-width: 66ch; }
+  hr { border: 0; border-top: 1px solid var(--line-soft); margin: 48px 0 0; }
+
+  /* ---- tables ---- */
+  .scroller { overflow-x: auto; margin: 14px 0 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 480px; }
+  th, td { text-align: left; padding: 9px 13px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; background: var(--sunk); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.k { font-family: var(--mono); font-size: 12.5px; color: var(--brand); }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ---- chips & callouts ---- */
+  .chip { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 7px; border-radius: 5px; white-space: nowrap; line-height: 1.6; }
+  .c-brand { background: var(--brand-wash); color: var(--brand); }
+  .c-money { background: var(--money-wash); color: var(--money); }
+  .c-caution { background: var(--caution-wash); color: var(--caution); }
+  .c-alert { background: var(--alert-wash); color: var(--alert); }
+  .route { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 7px; background: var(--card); text-decoration: none; white-space: nowrap; }
+  a.route-link { color: var(--brand); border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); }
+  a.route-link::after { content: " ↗"; }
+  .note { border-left: 3px solid var(--brand); background: var(--brand-wash); padding: 13px 16px; border-radius: 0 9px 9px 0; margin: 16px 0; font-size: 14.5px; }
+  .note.warn { border-left-color: var(--caution); background: var(--caution-wash); }
+  .note.danger { border-left-color: var(--alert); background: var(--alert-wash); }
+  .note.ok { border-left-color: var(--money); background: var(--money-wash); }
+  .note p { margin: 0; max-width: 66ch; }
+  .note p + p { margin-top: 8px; }
+  .note .tag { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; color: var(--brand); }
+  .note.warn .tag { color: var(--caution); }
+  .note.danger .tag { color: var(--alert); }
+  .note.ok .tag { color: var(--money); }
+
+  /* ---- workflow card ---- */
+  .wf { border: 1px solid var(--line); border-radius: 16px; background: var(--card); margin: 22px 0; overflow: hidden; }
+  .wf-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 18px 20px 14px; border-bottom: 1px solid var(--line-soft); }
+  .wf-id { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--on-brand); background: var(--brand); border-radius: 7px; padding: 3px 8px; }
+  .wf-head h3 { margin: 0; font-size: 1.2rem; flex: 1 1 260px; }
+  .wf-meta { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+  .wf-meta span { font-size: 12.5px; color: var(--ink-soft); background: var(--sunk); border-radius: 6px; padding: 2px 8px; }
+  .wf-meta b { font-weight: 600; color: var(--ink); }
+  .wf-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 22px; padding: 18px 20px 20px; }
+  @media (max-width: 760px) { .wf-body { grid-template-columns: minmax(0,1fr); } }
+  .wf-intro { margin: 0 0 12px; color: var(--ink-soft); font-size: 14.5px; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 10px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 11px; font-size: 14.5px; line-height: 1.52; }
+  .steps li::before {
+    content: counter(s); font-family: var(--mono); font-size: 12px; font-weight: 500;
+    width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--brand-wash); color: var(--brand); border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
+  }
+  .steps li > div { min-width: 0; }
+  .steps b { color: var(--ink); }
+  .steps .sub { display: block; color: var(--ink-faint); font-size: 13.5px; margin-top: 2px; }
+  .outcome { display: flex; gap: 10px; align-items: flex-start; margin: 0 20px 18px; padding: 11px 14px; border-radius: 10px; background: var(--money-wash); color: var(--ink); font-size: 14px; }
+  .outcome b { color: var(--money); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; flex: none; padding-top: 2px; }
+  .wf .note { margin: 0 20px 18px; }
+
+  /* ---- screen schematic ("mock") ---- */
+  .mock { border: 1px solid var(--line); border-radius: 12px; background: var(--sunk); overflow: hidden; font-size: 12.5px; align-self: start; }
+  .mock-top { display: flex; align-items: center; gap: 6px; padding: 7px 10px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .mock-top i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .mock-top span { margin-left: 6px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); }
+  .mock-body { padding: 12px; display: grid; gap: 8px; }
+  .mock figcaption { padding: 8px 12px 10px; font-size: 12px; color: var(--ink-faint); border-top: 1px solid var(--line); background: var(--card); }
+  .m-card { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; display: grid; gap: 6px; position: relative; min-width: 0; }
+  .m-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; position: relative; min-width: 0; }
+  .m-label { font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .m-field { flex: 1; min-width: 70px; height: 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); padding: 0 7px; display: flex; align-items: center; color: var(--ink-faint); font-size: 11.5px; overflow: hidden; white-space: nowrap; }
+  .m-field.tall { height: 46px; align-items: flex-start; padding-top: 4px; white-space: normal; }
+  .m-btn { height: 24px; border-radius: 6px; padding: 0 9px; display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 600; background: var(--card); border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+  .m-btn.p { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+  .m-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--paper); }
+  .m-seg span { padding: 3px 8px; font-size: 11px; color: var(--ink-soft); }
+  .m-seg span.on { background: var(--brand-wash); color: var(--brand); font-weight: 600; }
+  .m-kw { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; }
+  .m-bar { height: 7px; border-radius: 999px; background: var(--line); overflow: hidden; flex: 1; min-width: 60px; }
+  .m-bar > i { display: block; height: 100%; background: var(--brand-lift); border-radius: 999px; }
+  .m-cols { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+  .m-col { background: var(--card); border: 1px dashed var(--line); border-radius: 8px; padding: 6px; display: grid; gap: 5px; align-content: start; min-height: 96px; }
+  .m-tile { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 5px 6px; font-size: 11px; line-height: 1.3; }
+  .m-tile small { display: block; color: var(--ink-faint); font-size: 10px; }
+  .m-tile.lift { box-shadow: 0 6px 14px rgba(53,37,205,.22); border-color: var(--brand); transform: rotate(-2deg); }
+  .m-kpis { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+  .m-kpi { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+  .m-kpi small { display: block; font-family: var(--mono); font-size: 9px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-faint); }
+  .m-kpi b { font-family: var(--display); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .m-check { width: 13px; height: 13px; border: 1.5px solid var(--ink-faint); border-radius: 4px; flex: none; }
+  .m-dark { background: var(--rail); color: var(--rail-ink); border-radius: 9px; padding: 9px 11px; display: flex; align-items: center; gap: 8px; }
+  .m-dark b { font-family: var(--mono); font-size: 18px; color: #fff; font-variant-numeric: tabular-nums; }
+  .pin {
+    position: absolute; z-index: 2; width: 19px; height: 19px; border-radius: 50%;
+    background: var(--alert); color: #fff; font: 600 10.5px/19px var(--mono); text-align: center;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--alert) 25%, transparent);
+  }
+  .pin.inl { position: static; display: inline-block; flex: none; }
+  .gauge { width: 58px; height: 58px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    background: conic-gradient(var(--money) 0 74%, var(--line) 74% 100%); }
+  .gauge span { width: 44px; height: 44px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font: 700 14px var(--display); }
+
+  /* ---- figures ---- */
+  figure.diagram { margin: 20px 0; }
+  .figbox { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 16px; overflow-x: auto; }
+  .figbox svg { display: block; width: 100%; min-width: 640px; height: auto; }
+  figure.diagram figcaption { font-size: 13px; color: var(--ink-faint); margin-top: 8px; max-width: 66ch; }
+
+  /* ---- screen reference cards ---- */
+  .screen { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 18px 20px; margin: 14px 0; }
+  .screen-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .screen-head h3 { margin: 0; font-size: 1.12rem; }
+  .parts { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; }
+  .parts li { display: grid; grid-template-columns: 14px minmax(0,1fr); gap: 9px; font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
+  .parts li::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--brand); margin-top: 8px; }
+  .parts b { color: var(--ink); }
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 16px 0; }
+  .mini { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 14px 16px; min-width: 0; }
+  .mini h4 { font-family: var(--display); font-weight: 700; font-size: 14.5px; margin: 0 0 5px; letter-spacing: -.01em; }
+  .mini p { font-size: 13.8px; color: var(--ink-soft); margin: 0; }
+  .mini .fix { display: block; margin-top: 7px; font-size: 13.3px; color: var(--ink); }
+  .mini .fix::before { content: "Fix: "; font-weight: 600; color: var(--money); }
+
+  /* ---- changelog ---- */
+  .log { list-style: none; margin: 16px 0 0; padding: 0; border-left: 2px solid var(--line); }
+  .log > li { position: relative; padding: 0 0 22px 22px; }
+  .log > li::before { content: ""; position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--card); border: 2px solid var(--brand); }
+  .log time { font-family: var(--mono); font-size: 12px; color: var(--brand); }
+  .log h4 { font-family: var(--display); font-size: 15px; margin: 2px 0 6px; }
+  .log ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-soft); }
+  .log ul li { margin-bottom: 4px; }
+
+  .empty { text-align: center; padding: 60px 16px; color: var(--ink-soft); }
+  .empty button { font: 500 14px var(--body); color: var(--brand); background: var(--brand-wash); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; margin-top: 8px; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-faint); }
+
+  /* Inside the app the manual sits under the app's own header. */
+  .in-app .hero { padding-top: 28px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner gutter">
+    <div class="brandrow">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="gf" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4338ca"/><stop offset=".52" stop-color="#312e81"/><stop offset="1" stop-color="#171c3a"/></linearGradient>
+          <linearGradient id="gb" x1="36" y1="10" x2="26" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c7d2fe"/><stop offset=".34" stop-color="#818cf8"/><stop offset=".66" stop-color="#34d399"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="17" fill="url(#gf)"/>
+        <path d="M46.5 20.2a19 19 0 1 1-29.6 1.2" fill="none" stroke="#a5b4fc" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+        <path d="M37.2 9.5 L18.6 34.4 a1.4 1.4 0 0 0 1.1 2.2 h8.1 L25.4 54 a0.6 0.6 0 0 0 1.1 0.4 L45.6 29 a1.4 1.4 0 0 0 -1.1 -2.2 h-8.2 L38.4 10 a0.6 0.6 0 0 0 -1.2 -0.5 Z" fill="url(#gb)"/>
+      </svg>
+      <b>Solo<i>Ops</i></b>
+      <span class="edition">Edition 2 · updated 7 Dec 2026</span>
+    </div>
+    <h1>The SoloOps Field Manual</h1>
+    <p class="standfirst">
+      How to run your freelance desk in SoloOps, one workflow at a time: what to click, what
+      each control changes, and what the app will and will not do for you. Kept in step with
+      every release.
+    </p>
+    <nav class="jump" aria-label="Start points">
+      <a href="#first-day"><b>First day</b><span>Set up in 10 minutes</span></a>
+      <a href="#workflows"><b>Workflows</b><span>10 step-by-step guides</span></a>
+      <a href="#screens"><b>Screen reference</b><span>Every panel, explained</span></a>
+      <a href="#snags"><b>Something looks wrong</b><span>Snags and fixes</span></a>
+    </nav>
+  </div>
+</header>
+
+<input type="checkbox" id="toc-toggle" aria-hidden="true" tabindex="-1">
+<div class="bar">
+  <div class="bar-inner gutter">
+    <label for="toc-toggle" class="toc-btn" role="button" aria-label="Show contents">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+      Contents
+    </label>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="var(--ink-faint)" stroke-width="1.6" fill="none"/><path d="M10.5 10.5 14 14" stroke="var(--ink-faint)" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="manual-search" type="search" placeholder="Search the manual: FIRC, challan, tailor, timer…" aria-label="Search the manual" autocomplete="off">
+      <span id="search-count" aria-live="polite"></span>
+    </div>
+    <span class="hint">Press <kbd>/</kbd> to search</span>
+  </div>
+</div>
+
+<div class="frame gutter">
+  <aside class="toc" aria-label="Contents">
+    <h4>Orientation</h4>
+    <ul>
+      <li><a href="#first-day">First day checklist</a></li>
+      <li><a href="#shell">Finding your way around</a></li>
+      <li><a href="#loop">The daily loop</a></li>
+    </ul>
+    <h4>Workflows</h4>
+    <ul>
+      <li><a href="#wf-base-cv"><span class="n">W1</span>Set your base CV</a></li>
+      <li><a href="#wf-log-job"><span class="n">W2</span>Log an opportunity</a></li>
+      <li><a href="#wf-tailor"><span class="n">W3</span>Score &amp; tailor a CV</a></li>
+      <li><a href="#wf-pipeline"><span class="n">W4</span>Move work through the pipeline</a></li>
+      <li><a href="#wf-plan"><span class="n">W5</span>Plan the day &amp; track time</a></li>
+      <li><a href="#wf-invoice"><span class="n">W6</span>Raise an invoice</a></li>
+      <li><a href="#wf-paid"><span class="n">W7</span>Record payment &amp; FIRC</a></li>
+      <li><a href="#wf-advance-tax"><span class="n">W8</span>Pay advance tax</a></li>
+      <li><a href="#wf-expense"><span class="n">W9</span>Log a business expense</a></li>
+      <li><a href="#wf-morning"><span class="n">W10</span>The morning review</a></li>
+    </ul>
+    <h4>Reference</h4>
+    <ul>
+      <li><a href="#screens">Screen reference</a></li>
+      <li><a href="#money">Money &amp; currency rules</a></li>
+      <li><a href="#tax-rules">Statutory figures</a></li>
+      <li><a href="#reckoner">Ready reckoner</a></li>
+      <li><a href="#snags">Snags &amp; fixes</a></li>
+      <li><a href="#whats-new">What's new</a></li>
+    </ul>
+  </aside>
+
+<main id="top">
+
+<div id="search-empty" class="empty" hidden>
+  <p><strong>Nothing in the manual matches that.</strong><br>Try a screen name (Studio, Finance) or a term from the app (FIRC, challan, ATS).</p>
+  <button type="button" data-clear-search>Clear search</button>
+</div>
+
+<!-- ============================================================ -->
+<section id="first-day">
+  <p class="eyebrow">Orientation</p>
+  <h2>First day checklist</h2>
+  <p class="lede">
+    SoloOps is a single-operator desk for independent tech consultants: finding work, tailoring
+    CVs, planning hours, invoicing abroad, and keeping the Indian tax position straight. Do these
+    five things once and every screen has something real to show.
+  </p>
+  <div class="scroller" data-search="setup onboarding getting started first">
+    <table>
+      <thead><tr><th>#</th><th>Do this</th><th>Where</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td><strong>Upload your base CV</strong></td><td><span class="route" data-route="/studio">/studio</span></td><td>Every ATS score is measured against it. See <a href="#wf-base-cv">W1</a>.</td></tr>
+        <tr><td class="num">2</td><td><strong>Add two or three live opportunities</strong> with their job descriptions pasted in</td><td><span class="route" data-route="/pipeline">/pipeline</span></td><td>The JD cannot be added later from the app. See <a href="#wf-log-job">W2</a>.</td></tr>
+        <tr><td class="num">3</td><td><strong>Create your clients</strong> (Export or Domestic) from the invoice form</td><td><span class="route" data-route="/finance">/finance</span></td><td>Export clients are zero-rated under your LUT.</td></tr>
+        <tr><td class="num">4</td><td><strong>Record any advance tax already paid</strong> this year</td><td><span class="route" data-route="/tax">/tax</span></td><td>Otherwise the instalment shortfall is overstated everywhere.</td></tr>
+        <tr><td class="num">5</td><td><strong>Plan tomorrow</strong>: a few time blocks and tasks</td><td><span class="route" data-route="/planner">/planner</span></td><td>Tasks due today feed the Command Center checklist.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="shell">
+  <p class="eyebrow">Orientation</p>
+  <h2>Finding your way around</h2>
+  <p class="lede">You sign in with Google before the app loads. After that, the same frame surrounds every screen.</p>
+
+  <figure class="diagram" data-search="header new quick add currency toggle bell notifications avatar account sign out sidebar rail collapse bottom bar mobile guide help">
+    <div class="figbox">
+      <svg viewBox="0 0 760 300" role="img" aria-label="Annotated diagram of the SoloOps app frame: a dark navigation rail on the left listing six screens, a header with the New button, the currency toggle, the guide button, the notifications bell and the account avatar, and the page content area.">
+        <rect x="0" y="0" width="760" height="300" rx="12" fill="var(--sunk)" stroke="var(--line)"/>
+        <!-- rail -->
+        <rect x="0" y="0" width="150" height="300" rx="12" fill="var(--rail)"/>
+        <rect x="138" y="0" width="12" height="300" fill="var(--rail)"/>
+        <rect x="16" y="16" width="22" height="22" rx="6" fill="#4f46e5"/>
+        <text x="46" y="32" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="14" fill="#ffffff">SoloOps</text>
+        <g font-family="Inter, sans-serif" font-size="12" fill="#c7cbe8">
+          <rect x="10" y="56" width="130" height="26" rx="6" fill="#ffffff" fill-opacity=".1"/>
+          <text x="22" y="73" fill="#ffffff" font-weight="600">Command</text>
+          <text x="22" y="103">Studio</text>
+          <text x="22" y="131">Pipeline</text>
+          <text x="22" y="159">Planner</text>
+          <text x="22" y="187">Finance</text>
+          <text x="22" y="215">Tax</text>
+          <text x="22" y="246" fill="#a5b4fc">Field Manual</text>
+          <text x="22" y="280" fill="#8b90b5">‹ Collapse</text>
+        </g>
+        <!-- header -->
+        <rect x="150" y="0" width="610" height="54" fill="var(--card)" stroke="var(--line)"/>
+        <text x="170" y="24" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="15" fill="var(--ink)">SoloOps</text>
+        <text x="170" y="41" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-faint)">COMMAND CENTER</text>
+        <rect x="486" y="15" width="56" height="24" rx="6" fill="#3525cd"/>
+        <text x="514" y="31" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">+ New</text>
+        <rect x="550" y="15" width="74" height="24" rx="6" fill="var(--sunk)" stroke="var(--line)"/>
+        <text x="587" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-soft)">USD | INR</text>
+        <rect x="632" y="15" width="24" height="24" rx="6" fill="var(--sunk)" stroke="var(--line)"/>
+        <text x="644" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="var(--ink-soft)">?</text>
+        <rect x="664" y="15" width="24" height="24" rx="6" fill="var(--sunk)" stroke="var(--line)"/>
+        <circle cx="684" cy="17" r="6" fill="#e11d48"/>
+        <text x="684" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#ffffff">3</text>
+        <circle cx="712" cy="27" r="12" fill="#3525cd"/>
+        <text x="712" y="31" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#ffffff">BD</text>
+        <!-- content -->
+        <g fill="var(--card)" stroke="var(--line)">
+          <rect x="172" y="74" width="270" height="92" rx="9"/><rect x="456" y="74" width="282" height="92" rx="9"/>
+          <rect x="172" y="180" width="566" height="100" rx="9"/>
+        </g>
+        <text x="455" y="236" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--ink-faint)">the screen you picked</text>
+        <!-- callouts -->
+        <g font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#ffffff">
+          <circle cx="146" cy="68" r="10" fill="#e11d48"/><text x="146" y="72" text-anchor="middle">1</text>
+          <circle cx="514" cy="58" r="10" fill="#e11d48"/><text x="514" y="62" text-anchor="middle">2</text>
+          <circle cx="587" cy="58" r="10" fill="#e11d48"/><text x="587" y="62" text-anchor="middle">3</text>
+          <circle cx="644" cy="58" r="10" fill="#e11d48"/><text x="644" y="62" text-anchor="middle">4</text>
+          <circle cx="676" cy="58" r="10" fill="#e11d48"/><text x="676" y="62" text-anchor="middle">5</text>
+          <circle cx="732" cy="46" r="10" fill="#e11d48"/><text x="732" y="50" text-anchor="middle">6</text>
+          <circle cx="146" cy="276" r="10" fill="#e11d48"/><text x="146" y="280" text-anchor="middle">7</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>The frame on desktop. On a phone the rail becomes a tab bar along the bottom and <strong>New</strong> shrinks to a <code>+</code>.</figcaption>
+  </figure>
+
+  <div class="scroller" data-search="header controls quick add currency notifications account sign out collapse">
+    <table>
+      <thead><tr><th>Pin</th><th>Control</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td><strong>Navigation rail</strong></td><td>The six screens. The one you are on is highlighted, and its name shows under "SoloOps" in the header.</td></tr>
+        <tr><td class="num">2</td><td><strong>New</strong></td><td>Quick add from anywhere: <strong>New Job</strong>, <strong>Log Time</strong>, <strong>Create Invoice</strong>. Each opens a panel from the right.</td></tr>
+        <tr><td class="num">3</td><td><strong>Currency toggle</strong></td><td>Switches how pipeline values are displayed (USD or INR). It changes the display only, never stored amounts.</td></tr>
+        <tr><td class="num">4</td><td><strong>Field Manual</strong></td><td>Opens this guide inside the app. Route chips in the guide open the screen they name.</td></tr>
+        <tr><td class="num">5</td><td><strong>Notifications</strong></td><td>Follow-ups, invoices and advance-tax instalments that are due or overdue. The red count is unread items. Details in <a href="#wf-morning">W10</a>.</td></tr>
+        <tr><td class="num">6</td><td><strong>Account</strong></td><td>Your name, email, time zone and billing/home currencies, plus <strong>Sign out</strong>, which clears the Google sign-in for this browser.</td></tr>
+        <tr><td class="num">7</td><td><strong>Collapse</strong></td><td>Shrinks the rail to icons. The choice is remembered on this browser.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note" data-search="esc close panel sheet backdrop keyboard">
+    <span class="tag">Panels</span>
+    <p>Every form opens as a panel sliding in from the right. Press <kbd>Esc</kbd> or click the dimmed page behind it to close it. Unsaved input in a panel is discarded when it closes.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="loop">
+  <p class="eyebrow">How it fits together</p>
+  <h2>The daily loop</h2>
+  <p class="lede">The six screens form one circuit. Each hands work to the next, and the Command Center watches all of them.</p>
+  <figure class="diagram" data-search="loop circuit overview flow">
+    <div class="figbox">
+      <svg viewBox="0 0 860 236" role="img" aria-label="Circuit: Pipeline feeds Studio, which returns a tailored CV to the opportunity; a contracted role becomes Planner hours, which become a Finance invoice, whose payment feeds the Tax Vault. Command Center observes every stage.">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-faint)"/></marker></defs>
+        <rect x="18" y="14" width="824" height="42" rx="10" fill="var(--brand-wash)" stroke="var(--brand)" stroke-opacity=".32"/>
+        <text x="36" y="34" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="var(--brand)">Command Center + notifications</text>
+        <text x="36" y="49" font-family="Inter, sans-serif" font-size="11.5" fill="var(--ink-soft)">read every stage below and tell you what is due today</text>
+        <g font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">
+          <rect x="18" y="96" width="140" height="58" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="88" y="120" text-anchor="middle" fill="var(--ink)">Pipeline</text>
+          <rect x="190" y="96" width="140" height="58" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="260" y="120" text-anchor="middle" fill="var(--ink)">Studio</text>
+          <rect x="362" y="96" width="140" height="58" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="432" y="120" text-anchor="middle" fill="var(--ink)">Planner</text>
+          <rect x="534" y="96" width="140" height="58" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="604" y="120" text-anchor="middle" fill="var(--ink)">Finance</text>
+          <rect x="706" y="96" width="136" height="58" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="774" y="120" text-anchor="middle" fill="var(--ink)">Tax Vault</text>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-faint)" text-anchor="middle">
+          <text x="88" y="138">W2 · W4</text><text x="260" y="138">W1 · W3</text><text x="432" y="138">W5</text><text x="604" y="138">W6 · W7</text><text x="774" y="138">W8 · W9</text>
+        </g>
+        <g stroke="var(--ink-faint)" stroke-width="1.6" marker-end="url(#ar)" fill="none">
+          <path d="M158 125 H182"/><path d="M330 125 H354"/><path d="M502 125 H526"/><path d="M674 125 H698"/>
+        </g>
+        <path d="M260 96 V78 H88 V96" stroke="var(--ink-faint)" stroke-width="1.6" fill="none" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+        <text x="174" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="var(--ink-faint)">you move the card to CV Tailored</text>
+        <g stroke="var(--brand)" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="3 4"><path d="M88 96 V56"/><path d="M260 96 V56"/><path d="M432 96 V56"/><path d="M604 96 V56"/><path d="M774 96 V56"/></g>
+        <g font-family="Inter, sans-serif" font-size="11" fill="var(--ink-faint)" text-anchor="middle">
+          <text x="88" y="184">log the role</text><text x="260" y="184">score &amp; tailor</text><text x="432" y="184">book the hours</text><text x="604" y="184">bill &amp; collect</text><text x="774" y="184">set aside tax</text>
+        </g>
+        <rect x="362" y="200" width="480" height="26" rx="8" fill="var(--money-wash)"/>
+        <text x="602" y="217" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="var(--money)">money becomes real here: hours, then an invoice, then INR in the bank</text>
+      </svg>
+    </div>
+    <figcaption>Work moves left to right. The workflow codes under each box point to the step-by-step guides below.</figcaption>
+  </figure>
+</section>
+
+<hr>
+
+<!-- ============================================================ -->
+<section id="workflows">
+  <p class="eyebrow">Workflows</p>
+  <h2>Step-by-step workflows</h2>
+  <p class="lede">
+    Each guide lists the steps on the left and a schematic of the screen on the right. Red pins
+    on the schematic match the step numbers. Route chips such as <span class="route">/studio</span>
+    tell you where to start.
+  </p>
+
+  <!-- W1 -->
+  <article class="wf" id="wf-base-cv" data-search="base cv upload pdf docx paste text import profile replace review blocks experience">
+    <div class="wf-head">
+      <span class="wf-id">W1</span><h3>Set or replace your base CV</h3>
+      <div class="wf-meta"><span>Start: <b><span class="route" data-route="/studio">/studio</span></b></span><span>About <b>3 min</b></span><span>Needs: a PDF or .docx up to <b>8 MB</b>, or the CV text</span></div>
+    </div>
+    <div class="wf-body">
+      <div>
+        <p class="wf-intro">The base CV is the profile every ATS score is measured against. Importing is two steps on purpose: nothing is saved until you have reviewed what was read.</p>
+        <ol class="steps">
+          <li><div>On the <b>Base CV</b> card at the top of the Studio, press <b>Upload</b> (or <b>Replace</b> if you already have one).</div></li>
+          <li><div>Choose <b>Upload PDF / DOCX</b> and pick the file, or <b>Paste text</b> and paste at least 80 characters.<span class="sub">Old .doc files are refused. Save them as .docx first.</span></div></li>
+          <li><div>Press <b>Read CV</b>. The panel switches to <b>Review your base CV</b>.</div></li>
+          <li><div>Check the name and headline, then each block: its type (Experience, Project, Education, Certification, Skills), title and bullets. Fix misreads and remove blocks you do not want scored.</div></li>
+          <li><div>Press <b>Replace base CV</b>. <b>Back</b> returns to the upload step without saving.</div></li>
+        </ol>
+      </div>
+      <figure class="mock" aria-label="Schematic of the base CV review panel">
+        <div class="mock-top"><i></i><i></i><i></i><span>Review your base CV</span></div>
+        <div class="mock-body">
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">1</span>
+            <div class="m-row"><span class="m-label">Base CV</span></div>
+            <div class="m-row"><span>Your Name — Platform Architect · 9 blocks</span><span class="m-btn p" style="margin-left:auto">Replace</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">2</span>
+            <div class="m-seg"><span class="on">Upload PDF / DOCX</span><span>Paste text</span></div>
+            <div class="m-field">cv-2026.pdf</div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">4</span>
+            <div class="m-row"><span class="m-label">Experience</span><span class="m-field">Lead Engineer, Acme Cloud</span></div>
+            <div class="m-field tall">• Cut deploy time 70% by…<br>• Led migration of…</div>
+          </div>
+          <div class="m-row"><span class="m-btn">Back</span><span class="m-btn p" style="flex:1;justify-content:center">Replace base CV</span><span class="pin inl">5</span></div>
+        </div>
+        <figcaption>Steps 3 and 5 are the only buttons that do work. Nothing is stored before step 5.</figcaption>
+      </figure>
+    </div>
+    <div class="outcome"><b>Result</b><span>Your new CV is live for scoring. Stored ATS scores on every opportunity are cleared, because they were measured against the old CV. Re-run W3 for the roles you care about.</span></div>
+  </article>
+
+  <!-- W2 -->
+  <article class="wf" id="wf-log-job" data-search="new job opportunity add company role stage source rate currency remote job description jd">
+    <div class="wf-head">
+      <span class="wf-id">W2</span><h3>Log a new opportunity</h3>
+      <div class="wf-meta"><span>Start: <b>New → New Job</b> or <b>Add Opportunity</b> on <span class="route" data-route="/pipeline">/pipeline</span></span><span>About <b>1 min</b></span></div>
+    </div>
+    <div class="wf-body">
+      <div>
+        <ol class="steps">
+          <li><div>Press <b>New</b> in the header and choose <b>New Job</b>, or press <b>Add Opportunity</b> on the Pipeline.</div></li>
+          <li><div>Enter <b>Company</b> and <b>Role</b>. Both are required.</div></li>
+          <li><div>Set the <b>Stage</b> (default Sourced, which shows as Wishlist on the board) and the <b>Source</b> (job board, referral and so on).</div></li>
+          <li><div>Enter the <b>Rate</b> per hour and its <b>Currency</b>, and say whether the role is <b>Remote</b>.</div></li>
+          <li><div><b>Paste the full job description.</b> It is optional on the form, but the Studio can only score an opportunity that has one.<span class="sub">The app cannot add or edit the JD after the opportunity is created.</span></div></li>
+          <li><div>Press <b>Create</b>.</div></li>
+        </ol>
+      </div>
+      <figure class="mock" aria-label="Schematic of the New opportunity panel">
+        <div class="mock-top"><i></i><i></i><i></i><span>New opportunity</span></div>
+        <div class="mock-body">
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">2</span>
+            <div class="m-row"><span class="m-label">Company *</span><span class="m-field">Northwind</span></div>
+            <div class="m-row"><span class="m-label">Role *</span><span class="m-field">Staff Platform Engineer</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">3</span>
+            <div class="m-row"><span class="m-label">Stage</span><span class="m-field">Sourced</span><span class="m-label">Source</span><span class="m-field">Job board</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">4</span>
+            <div class="m-row"><span class="m-label">Rate /hr</span><span class="m-field">95.00</span><span class="m-field" style="flex:.5">USD</span><span class="m-field" style="flex:.6">Remote</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">5</span>
+            <span class="m-label">Job description</span>
+            <div class="m-field tall">Paste the JD to tailor against it later.</div>
+          </div>
+        </div>
+        <figcaption>Fill the JD box now. It is the one field you cannot come back to.</figcaption>
+      </figure>
+    </div>
+    <div class="outcome"><b>Result</b><span>The card appears in its stage column, the funnel count on the Command Center rises, and it counts toward "+N this wk".</span></div>
+    <div class="note warn"><span class="tag">Current limits</span><p>The form has no remote-region field, so new opportunities do not match the Global / US Overlap / EU / APAC filters; they show under <strong>All regions</strong>. Follow-up dates also cannot be set from the app yet. Both are listed under <a href="#snags">Snags</a>.</p></div>
+  </article>
+
+  <!-- W3 -->
+  <article class="wf" id="wf-tailor" data-search="tailor cv studio ats score gauge band keyword matched weak missing queue inject tone executive technical concise impact heuristics export pdf drive fit indicators cv builder blocks">
+    <div class="wf-head">
+      <span class="wf-id">W3</span><h3>Score a role and tailor your CV</h3>
+      <div class="wf-meta"><span>Start: <b><span class="route" data-route="/studio">/studio</span></b></span><span>About <b>5 min</b></span><span>Needs: base CV (W1) and a JD</span></div>
+    </div>
+    <div class="wf-body">
+      <div>
+        <ol class="steps">
+          <li><div>Under <b>Target opportunity</b>, pick the role. Roles marked <i>(no JD on file)</i> cannot be picked. To score a JD you have not logged, choose <b>Paste a JD manually…</b> and paste at least 40 characters.</div></li>
+          <li><div>Choose a <b>Summary tone</b>: executive, technical, concise or impact. Tone changes the register of the summary, not the facts.</div></li>
+          <li><div>Press <b>Tailor CV</b>. The gauge fills with the ATS score and shows the band (<span class="chip c-money">strong</span> <span class="chip c-caution">moderate</span> <span class="chip c-alert">weak</span>) plus matched and missing counts.</div></li>
+          <li><div>In <b>JD &amp; gap analyzer</b>, read <b>Keyword alignment</b>. Tap any missing or weak keyword to queue it. The gauge shows a projected score and the button becomes <b>Tailor (+N)</b>.<span class="sub">Queued terms are emphasised only where your CV already has evidence for them. Nothing is invented.</span></div></li>
+          <li><div>Press <b>Tailor (+N)</b> to re-run. Check <b>Fit indicators</b> for pass / partial / gap against the JD's requirements.</div></li>
+          <li><div>Switch to <b>CV builder</b> to see <b>Experience blocks</b> ranked by relevance, the <b>Tailored summary</b> and a <b>Live preview</b>. Toggle blocks off to drop them.<span class="sub">Block toggles are saved to your base CV and affect future runs too.</span></div></li>
+          <li><div>Press <b>Export Tailored PDF</b> to download, or <b>Save to Drive</b> to file it. <b>Open in Drive</b> appears once filed.</div></li>
+          <li><div>Go to the Pipeline and move the card to <b>CV Tailored</b> (W4). Tailoring does not move it for you.</div></li>
+        </ol>
+      </div>
+      <figure class="mock" aria-label="Schematic of the CV and JD Studio">
+        <div class="mock-top"><i></i><i></i><i></i><span>/studio</span></div>
+        <div class="mock-body">
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">1</span>
+            <div class="m-row" style="flex-wrap:nowrap">
+              <div class="gauge"><span>74</span></div><span class="pin inl">3</span>
+              <div style="flex:1;min-width:0;display:grid;gap:5px">
+                <div class="m-field">Northwind — Staff Platform Eng.</div>
+                <div class="m-row"><span class="m-kw c-caution">moderate</span><span class="m-kw c-brand">14 matched</span><span class="m-kw c-alert">5 missing</span></div>
+              </div>
+            </div>
+            <div class="m-row"><span class="m-btn">Export Tailored PDF</span><span class="m-btn">Save to Drive</span><span class="pin inl">7</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">2</span>
+            <div class="m-row"><div class="m-seg"><span class="on">executive</span><span>technical</span><span>concise</span><span>impact</span></div><span class="m-btn p">Tailor (+2)</span><span class="pin inl">5</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">4</span>
+            <div class="m-seg"><span class="on">JD &amp; gap analyzer</span><span>CV builder</span></div>
+            <span class="m-label">Matched</span>
+            <div class="m-row"><span class="m-kw c-money">kubernetes</span><span class="m-kw c-money">terraform</span><span class="m-kw c-money">gcp</span></div>
+            <span class="m-label">Missing or weak — tap to queue</span>
+            <div class="m-row"><span class="m-kw c-brand">+ sre ✓</span><span class="m-kw c-brand">+ golang ✓</span><span class="m-kw c-alert">+ soc2</span></div>
+          </div>
+        </div>
+        <figcaption>Two keywords queued: the button reads Tailor (+2) and the gauge shows the projected score.</figcaption>
+      </figure>
+    </div>
+    <div class="outcome"><b>Result</b><span>A stored tailoring run with its score. The opportunity's ATS score is updated, and the PDF or Drive file is the exact version to send.</span></div>
+    <div class="note"><span class="tag">The "Heuristics" badge</span><p>If the AI rewriting service is unavailable, the score is still computed but the summary and bullets are your originals, and a <span class="chip c-caution">Heuristics</span> badge appears. Try again later for a rewritten version.</p></div>
+  </article>
+
+  <!-- W4 -->
+  <article class="wf" id="wf-pipeline" data-search="pipeline board table kanban drag drop stage move filter region rate slider search detail panel close probability expected value">
+    <div class="wf-head">
+      <span class="wf-id">W4</span><h3>Move work through the pipeline</h3>
+      <div class="wf-meta"><span>Start: <b><span class="route" data-route="/pipeline">/pipeline</span></b></span><span>Ongoing</span></div>
+    </div>
+    <div class="wf-body">
+      <div>
+        <ol class="steps">
+          <li><div>Narrow the list: type in <b>Search company or role</b>, pick a <b>stage chip</b>, set a <b>Min rate</b> with the slider ($0–250/hr, "Any" at zero), or pick a region pill.</div></li>
+          <li><div>Choose <b>Board</b> to move things along, or <b>Table</b> to compare rows.</div></li>
+          <li><div>On the board, <b>drag a card</b> to another column. On touch or keyboard, use the stage menu on the card instead.</div></li>
+          <li><div>Click a card to open its <b>detail panel</b>: rate, expected value, close probability, ATS score, engagement, source, applied date, contact, next action and the stored JD.</div></li>
+          <li><div>Under <b>Move to stage</b>, press any stage button, including <b>Rejected</b> or <b>Withdrawn</b>, which take the role off the board while keeping it in your data.</div></li>
+        </ol>
+      </div>
+      <figure class="mock" aria-label="Schematic of the pipeline board with a card being dragged">
+        <div class="mock-top"><i></i><i></i><i></i><span>/pipeline · Board</span></div>
+        <div class="mock-body">
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">1</span>
+            <div class="m-row"><span class="m-field">Search company or role</span><div class="m-seg"><span class="on">Board</span><span>Table</span></div><span class="pin inl">2</span></div>
+            <div class="m-row"><span class="m-kw c-brand">All regions</span><span class="m-label">Min rate</span><div class="m-bar"><i style="width:38%"></i></div><span class="m-label">$95/hr</span></div>
+          </div>
+          <div class="m-cols">
+            <div class="m-col"><span class="m-label">Wishlist</span><div class="m-tile">Contoso<small>Data Lead</small></div></div>
+            <div class="m-col"><span class="m-label">CV Tailored</span><div class="m-tile lift">Northwind<small>Staff Platform · 74%</small></div><span class="pin" style="top:30px;right:-6px">3</span></div>
+            <div class="m-col"><span class="m-label">Applied</span><div class="m-tile">Fabrikam<small>SRE Contract</small></div></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">5</span>
+            <span class="m-label">Move to stage</span>
+            <div class="m-row"><span class="m-btn">Applied</span><span class="m-btn">Interviewing</span><span class="m-btn">Offer</span><span class="m-btn">Contracted</span><span class="m-btn">Rejected</span></div>
+          </div>
+        </div>
+        <figcaption>The board shows six of the nine stages. Screening cards sit in the Interviewing column.</figcaption>
+      </figure>
+    </div>
+    <div class="outcome"><b>Result</b><span>The stage changes at once. The funnel, Weighted pipeline and Interview rate on the Command Center follow.</span></div>
+  </article>
+
+  <!-- W5 -->
+  <article class="wf" id="wf-plan" data-search="planner plan day week time block log time minutes category billable task backlog priority due timer start pause resume stop pomodoro done">
+    <div class="wf-head">
+      <span class="wf-id">W5</span><h3>Plan the day and track time</h3>
+      <div class="wf-meta"><span>Start: <b><span class="route" data-route="/planner">/planner</span></b> or <b>New → Log Time</b></span><span>Daily</span></div>
+    </div>
+    <div class="wf-body">
+      <div>
+        <ol class="steps">
+          <li><div>Pick <b>Day</b> or <b>Week</b>, then a date on the seven-day strip (two days back, four ahead). Category chips filter to Job Hunt, Client Delivery, Interview Prep or Admin/Tax.</div></li>
+          <li><div><b>New → Log Time</b> adds a block: <b>What</b>, <b>Category</b>, <b>Date</b>, <b>Start</b> time and <b>Minutes</b>, plus <b>Billable</b> (on by default).<span class="sub">Times are your local time zone.</span></div></li>
+          <li><div>In <b>Backlog</b>, press <b>New task</b>: <b>Task</b>, Category, <b>Priority</b> (low, normal, high, urgent) and an optional <b>Due</b> date. Tick a task to complete it.</div></li>
+          <li><div>When you start work, press <b>Start</b> on the dark timer bar, or the play button on a billable block. Use pause, resume and stop on the bar.</div></li>
+          <li><div>Mark a block done with its check button. Press it again to reopen.</div></li>
+          <li><div>Glance at <b>Time by category</b> to see the mix: client delivery versus job hunting.</div></li>
+        </ol>
+      </div>
+      <figure class="mock" aria-label="Schematic of the planner with the timer bar">
+        <div class="mock-top"><i></i><i></i><i></i><span>/planner</span></div>
+        <div class="mock-body">
+          <div class="m-dark"><span class="pin inl">4</span><span style="font-size:10px;letter-spacing:.08em">BILLABLE</span><b>01:42:07</b><span style="margin-left:auto">❚❚ ■</span></div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">1</span>
+            <div class="m-row"><div class="m-seg"><span class="on">Day</span><span>Week</span></div><span class="m-kw c-brand">Client Delivery</span><span class="m-kw" style="background:var(--sunk)">Job Hunt</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">2</span>
+            <div class="m-row"><span class="m-check"></span><span>09:00 · Client sprint — ingestion</span><span class="m-kw c-money" style="margin-left:auto">90m · $</span><span class="pin inl">5</span></div>
+            <div class="m-row"><span class="m-check"></span><span>14:00 · Interview prep: system design</span><span class="m-kw" style="margin-left:auto;background:var(--sunk)">60m</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">3</span>
+            <div class="m-row"><span class="m-label">Backlog</span><span class="m-btn" style="margin-left:auto">+ New task</span></div>
+            <div class="m-row"><span class="m-check"></span><span>Follow up with recruiter</span><span class="m-kw c-caution" style="margin-left:auto">high</span></div>
+          </div>
+        </div>
+        <figcaption>The timer started from the bar is always billable. Pause keeps the session; stop ends it.</figcaption>
+      </figure>
+    </div>
+    <div class="outcome"><b>Result</b><span>Tasks due today appear in Action today on the Command Center and can be ticked off there. Billable hours give you the quantity to put on the next invoice (W6).</span></div>
+  </article>
+
+  <!-- W6 -->
+  <article class="wf" id="wf-invoice" data-search="invoice create new client export domestic country currency line item qty unit hour day month item rate draft pdf drive lut zero-rated">
+    <div class="wf-head">
+      <span class="wf-id">W6</span><h3>Raise an invoice</h3>
+      <div class="wf-meta"><span>Start: <b>New → Create Invoice</b></span><span>About <b>2 min</b></span><span>Needs: a client (can be created inline)</span></div>
+    </div>
+    <div class="wf-body">
+      <div>
+        <ol class="steps">
+          <li><div>Press <b>New</b> and choose <b>Create Invoice</b>.</div></li>
+          <li><div>Pick the <b>Client</b>. If the list is empty or the client is new, create it inline: <b>Client name</b>, <b>Country</b>, <b>Currency</b>, and <b>Export</b> or <b>Domestic</b>.<span class="sub">Export clients are billed zero-rated under your LUT; the form does not offer a tax rate for them.</span></div></li>
+          <li><div>Set <b>Issued</b> and <b>Due</b> (due defaults to the issue date if left blank).</div></li>
+          <li><div>Describe the line: <b>Description</b>, <b>Qty</b>, <b>Unit</b> (hours, days, months, items) and <b>Rate</b>. The total previews below with "zero-rated export under LUT" for export clients.</div></li>
+          <li><div>Press <b>Create</b>. The invoice is saved as a <span class="chip c-brand">draft</span> with a live exchange rate pinned to it.</div></li>
+          <li><div>Open it from the <b>Invoice ledger</b> on <span class="route" data-route="/finance">/finance</span>. Press <b>PDF</b> to download it for the client, and <b>Save to Drive</b> to file a copy.</div></li>
+        </ol>
+      </div>
+      <figure class="mock" aria-label="Schematic of the New invoice panel">
+        <div class="mock-top"><i></i><i></i><i></i><span>New invoice</span></div>
+        <div class="mock-body">
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">2</span>
+            <div class="m-row"><span class="m-label">Client *</span><span class="m-field">Northwind Analytics (US)</span></div>
+            <div class="m-row"><span class="m-label">or new</span><span class="m-field">Name</span><span class="m-field" style="flex:.4">US</span><span class="m-field" style="flex:.4">USD</span><span class="m-field" style="flex:.6">Export</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">3</span>
+            <div class="m-row"><span class="m-label">Issued</span><span class="m-field">2026-12-07</span><span class="m-label">Due</span><span class="m-field">2026-12-21</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">4</span>
+            <div class="m-row"><span class="m-field">November retainer — platform work</span></div>
+            <div class="m-row"><span class="m-field" style="flex:.4">120</span><span class="m-field" style="flex:.5">Hours</span><span class="m-field" style="flex:.6">95.00</span></div>
+            <div class="m-row"><span class="m-label" style="margin-left:auto">USD 11,400.00 · zero-rated export under LUT</span></div>
+          </div>
+          <div class="m-row"><span class="m-btn p" style="flex:1;justify-content:center">Create</span><span class="pin inl">5</span></div>
+        </div>
+        <figcaption>One line item per invoice from this form. Put the hours from the Planner in Qty.</figcaption>
+      </figure>
+    </div>
+    <div class="outcome"><b>Result</b><span>A draft invoice with a pinned FX rate. The PDF prints the client, line, wire routing on file and, for exports, the LUT declaration.</span></div>
+    <div class="note warn"><span class="tag">Check before sending</span><p>If no active LUT is on file, the PDF prints a warning line instead of the zero-rated declaration. Check the <strong>GST &amp; LUT</strong> card in the Tax Vault. Also note the form cannot mark an invoice as sent, so drafts do not count toward <strong>Outstanding</strong> or raise overdue reminders. See <a href="#snags">Snags</a>.</p></div>
+  </article>
+
+  <!-- W7 -->
+  <article class="wf" id="wf-paid" data-search="payment paid mark paid record fx rate settled inr firc inward remittance received issued realised fx gain loss">
+    <div class="wf-head">
+      <span class="wf-id">W7</span><h3>Record a payment and close the FIRC</h3>
+      <div class="wf-meta"><span>Start: <b><span class="route" data-route="/finance">/finance</span></b> → open the invoice</span><span>About <b>1 min</b></span><span>Needs: the bank credit advice</span></div>
+    </div>
+    <div class="wf-body">
+      <div>
+        <ol class="steps">
+          <li><div>In the <b>Invoice ledger</b>, search by number or client and open the invoice.</div></li>
+          <li><div>Press <b>Mark Paid &amp; Record FX Rate</b>.</div></li>
+          <li><div>Enter <b>Paid on</b> and the <b>FX rate</b> to INR the bank actually gave you.</div></li>
+          <li><div>Enter <b>Settled in INR</b>: what actually reached your account. If it matches the rate pinned at issue, press <b>Use the rate pinned at issue</b> to fill it.</div></li>
+          <li><div>Set <b>FIRC status</b>: <i>Inward received</i> once the money has landed, <i>Pending inward</i> if not yet, <i>Not applicable</i> for domestic.</div></li>
+          <li><div>Press <b>Record payment</b>. A shortfall against the invoice total makes it <span class="chip c-caution">partially_paid</span>; otherwise <span class="chip c-money">paid</span>.</div></li>
+          <li><div>When the bank issues the certificate, open the invoice again and press <b>Mark FIRC issued</b>.</div></li>
+        </ol>
+      </div>
+      <figure class="mock" aria-label="Schematic of the payment form on an invoice">
+        <div class="mock-top"><i></i><i></i><i></i><span>INV-2026-014</span></div>
+        <div class="mock-body">
+          <div class="m-row"><span class="m-btn p" style="flex:1;justify-content:center">Mark Paid &amp; Record FX Rate</span><span class="pin inl">2</span></div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">3</span>
+            <div class="m-row"><span class="m-label">Paid on</span><span class="m-field">2026-12-05</span><span class="m-label">FX rate</span><span class="m-field">84.1200</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">4</span>
+            <div class="m-row"><span class="m-label">Settled in INR</span><span class="m-field">9,57,600.00</span></div>
+            <div class="m-row"><span class="m-label" style="color:var(--brand)">Use the rate pinned at issue (9,51,900.00)</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">5</span>
+            <div class="m-row"><span class="m-label">FIRC status</span><span class="m-field">Inward received</span></div>
+          </div>
+          <div class="m-row"><span class="m-btn p">Record payment</span><span class="m-btn">Cancel</span><span class="pin inl">6</span></div>
+        </div>
+        <figcaption>₹5,700 more than the pinned rate implied: that shows as a realised FX gain.</figcaption>
+      </figure>
+    </div>
+    <div class="outcome"><b>Result</b><span>Collected and Realised FX update on Finance; gross receipts, 44ADA headroom and the advance-tax estimate update in the Tax Vault. The Remittance flow's <b>FIRC due</b> count drops once the FIRC is issued.</span></div>
+  </article>
+
+  <!-- W8 -->
+  <article class="wf" id="wf-advance-tax" data-search="advance tax challan bsr instalment quarter q1 q2 q3 q4 paid amount receipt savings pot liability shortfall">
+    <div class="wf-head">
+      <span class="wf-id">W8</span><h3>Pay and record advance tax</h3>
+      <div class="wf-meta"><span>Start: <b><span class="route" data-route="/tax">/tax</span></b> → Advance tax</span><span>Quarterly</span><span>Needs: challan (BSR) reference</span></div>
+    </div>
+    <div class="wf-body">
+      <div>
+        <ol class="steps">
+          <li><div>On the <b>Advance tax</b> card, read the instalment due next and its shortfall. <b>Estimated annual liability</b>, <b>Paid to date</b> and <b>Savings pot</b> show the year's position.</div></li>
+          <li><div>Pay the shortfall through the income-tax portal (outside SoloOps) and keep the challan.</div></li>
+          <li><div>Press <b>Record challan</b>. Choose the <b>Instalment</b> (Q1–Q4), the <b>Paid on</b> date and the <b>Amount</b>.</div></li>
+          <li><div>Enter the <b>Challan / BSR reference</b>. It is required.</div></li>
+          <li><div>Attach the <b>Challan receipt</b> file if you have it, then save. It is filed in Drive.</div></li>
+        </ol>
+      </div>
+      <figure class="mock" aria-label="Schematic of the advance tax card and challan form">
+        <div class="mock-top"><i></i><i></i><i></i><span>/tax · Advance tax</span></div>
+        <div class="mock-body">
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">1</span>
+            <div class="m-row"><span class="m-kw c-money">Q1 paid</span><span class="m-kw c-money">Q2 paid</span><span class="m-kw c-caution">Q3 due_soon</span><span class="m-kw c-brand">Q4 upcoming</span></div>
+            <div class="m-row"><span class="m-label">Shortfall Q3</span><b style="font-family:var(--display)">₹1.2L</b><span class="m-btn" style="margin-left:auto">Record challan</span><span class="pin inl">3</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">4</span>
+            <div class="m-row"><span class="m-field" style="flex:.5">Q3</span><span class="m-field">2026-12-12</span><span class="m-field">1,20,000</span></div>
+            <div class="m-row"><span class="m-label">Challan / BSR ref *</span><span class="m-field">0510308 · 12122026 · 00042</span></div>
+            <div class="m-row"><span class="m-label">Receipt</span><span class="m-field">challan-q3.pdf</span><span class="pin inl">5</span></div>
+          </div>
+        </div>
+        <figcaption>Recording the same challan reference twice updates the earlier entry instead of creating a duplicate.</figcaption>
+      </figure>
+    </div>
+    <div class="outcome"><b>Result</b><span>The instalment turns <span class="chip c-money">paid</span> once the cumulative amount is covered; the Command Center tile and the notification clear.</span></div>
+  </article>
+
+  <!-- W9 -->
+  <article class="wf" id="wf-expense" data-search="deduction expense business add vendor category claimable percent receipt books presumptive">
+    <div class="wf-head">
+      <span class="wf-id">W9</span><h3>Log a business expense</h3>
+      <div class="wf-meta"><span>Start: <b><span class="route" data-route="/tax">/tax</span></b> → Deduction ledger</span><span>About <b>1 min</b></span></div>
+    </div>
+    <div class="wf-body">
+      <div>
+        <ol class="steps">
+          <li><div>On <b>Deduction ledger</b>, press <b>Add expense</b>.</div></li>
+          <li><div>Pick a <b>Category</b> (see the <a href="#reckoner">ready reckoner</a> for all eight) and enter the <b>Vendor</b>.</div></li>
+          <li><div>Enter <b>Incurred on</b> and the <b>Amount</b>.</div></li>
+          <li><div>Set <b>Claimable %</b>: the share used for business. A laptop used half for personal things is 50.</div></li>
+          <li><div>Attach the <b>Receipt</b> (filed in Drive) and save.</div></li>
+        </ol>
+      </div>
+      <figure class="mock" aria-label="Schematic of the add business expense form">
+        <div class="mock-top"><i></i><i></i><i></i><span>Add business expense</span></div>
+        <div class="mock-body">
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">2</span>
+            <div class="m-row"><span class="m-field">cloud_ai_subscriptions</span><span class="m-field">Anthropic</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">3</span>
+            <div class="m-row"><span class="m-field">2026-12-01</span><span class="m-field">₹8,400.00</span></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">4</span>
+            <div class="m-row"><span class="m-label">Claimable %</span><div class="m-bar"><i style="width:100%;background:var(--money)"></i></div><span class="m-label">100</span></div>
+          </div>
+          <div class="m-row"><span class="m-field">receipt-dec.pdf</span><span class="pin inl">5</span></div>
+        </div>
+        <figcaption>Only the claimable share counts toward the deduction total.</figcaption>
+      </figure>
+    </div>
+    <div class="outcome"><b>Result</b><span>The claimable total rises. When expenses pass the 50% deemed-profit line, the Vault flags that keeping books may beat 44ADA. Take that to your accountant.</span></div>
+  </article>
+
+  <!-- W10 -->
+  <article class="wf" id="wf-morning" data-search="morning review command center action today notifications bell follow up chase overdue firc kpi funnel revenue projection headroom">
+    <div class="wf-head">
+      <span class="wf-id">W10</span><h3>The five-minute morning review</h3>
+      <div class="wf-meta"><span>Start: <b><span class="route" data-route="/">/</span></b> Command Center</span><span>Daily, <b>5 min</b></span></div>
+    </div>
+    <div class="wf-body">
+      <div>
+        <ol class="steps">
+          <li><div>Open the <b>bell</b>. Each item links to its screen; opening one marks it read. <b>Mark all read</b> clears the count.</div></li>
+          <li><div>Work <b>Action today</b> top to bottom: pay advance tax, chase overdue invoices, collect FIRCs, follow-ups and today's tasks. <b>Tick</b> a follow-up or task to clear it on the spot.</div></li>
+          <li><div>Scan the four tiles: <b>Active apps</b>, <b>Interview rate</b>, <b>Weighted pipeline</b> and <b>Adv. tax</b> with its set-aside percentage.</div></li>
+          <li><div>In <b>Pipeline funnel</b>, click a stage bar to open the Pipeline filtered to it. Switch to <b>Revenue projection</b> for weighted versus full contract value per stage.</div></li>
+          <li><div>Check <b>Statutory headroom</b>: gross receipts against the 44ADA ceiling. Press <b>Vault</b> for detail.</div></li>
+        </ol>
+      </div>
+      <figure class="mock" aria-label="Schematic of the Command Center">
+        <div class="mock-top"><i></i><i></i><i></i><span>/ · Command Center</span></div>
+        <div class="mock-body">
+          <div class="m-kpis" style="position:relative"><span class="pin" style="top:-8px;left:-8px">3</span>
+            <div class="m-kpi"><small>Active apps</small><b>23</b></div>
+            <div class="m-kpi"><small>Interview rate</small><b>17%</b></div>
+            <div class="m-kpi"><small>Weighted pipeline</small><b>$48K</b></div>
+            <div class="m-kpi"><small>Adv. tax (Q3)</small><b>₹1.2L</b></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">4</span>
+            <div class="m-seg"><span class="on">Pipeline funnel</span><span>Revenue projection</span></div>
+            <div class="m-row"><div class="m-bar"><i style="width:90%"></i></div></div>
+            <div class="m-row"><div class="m-bar"><i style="width:55%"></i></div></div>
+            <div class="m-row"><div class="m-bar"><i style="width:22%"></i></div></div>
+          </div>
+          <div class="m-card"><span class="pin" style="top:-8px;left:-8px">2</span>
+            <span class="m-label">Action today</span>
+            <div class="m-row"><span class="m-kw c-caution">₹</span><span>Pay Q3 advance tax</span></div>
+            <div class="m-row"><span class="m-kw c-alert">!</span><span>Chase INV-2026-011</span></div>
+            <div class="m-row"><span class="m-check"></span><span>Follow up with Contoso</span></div>
+          </div>
+        </div>
+        <figcaption>Each panel loads on its own, so the page fills in as data arrives.</figcaption>
+      </figure>
+    </div>
+    <div class="scroller" style="margin:0 20px 18px">
+      <table>
+        <thead><tr><th>The bell shows</th><th>When</th><th>Opens</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Follow-up</strong> on an opportunity</td><td>Next-action date within 24 hours, or past</td><td class="k">/pipeline</td></tr>
+          <tr><td><strong>Invoice due soon / overdue</strong></td><td>Sent, viewed, part-paid or overdue, and due within 3 days or past due</td><td class="k">/finance</td></tr>
+          <tr><td><strong>Advance tax</strong> instalment</td><td>Due soon or overdue with a shortfall left</td><td class="k">/tax</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:0"><span class="tag">Read state</span><p>Which notifications you have read is remembered per browser. An item comes back as unread if its situation changes, for example from "due soon" to "overdue". The list refreshes every five minutes.</p></div>
+  </article>
+</section>
+
+<hr>
+
+<!-- ============================================================ -->
+<section id="screens">
+  <p class="eyebrow">Reference</p>
+  <h2>Screen reference</h2>
+  <p class="lede">What is on each screen, top to bottom.</p>
+
+  <div class="screen" data-search="command center desk status kpi tiles funnel revenue projection statutory headroom action today recent opportunities">
+    <div class="screen-head"><h3>Command Center</h3><span class="route" data-route="/">/</span></div>
+    <ul class="parts">
+      <li><span><b>Desk status</b>: "high velocity" when five or more opportunities were added this week, otherwise "steady", with live interview loops and active contracts.</span></li>
+      <li><span><b>Tiles</b>: Active apps (+ this week), Interview rate, Weighted pipeline (with outstanding invoices), Adv. tax due next (with % set aside).</span></li>
+      <li><span><b>Pipeline funnel / Revenue projection</b>: counts or value by stage. Solid bars are probability-weighted; the light bar is full contract value.</span></li>
+      <li><span><b>Statutory headroom</b>: gross receipts against the 44ADA ceiling, with deemed profit.</span></li>
+      <li><span><b>Action today</b>: advance tax, overdue invoices (top 3), pending FIRCs, two follow-ups and four open tasks for today.</span></li>
+      <li><span><b>Recent opportunities</b>: latest roles; <b>All</b> opens the Pipeline.</span></li>
+    </ul>
+  </div>
+
+  <div class="screen" data-search="studio cv jd base cv target opportunity summary tone gauge analyzer builder keyword fit indicators experience blocks preview export drive">
+    <div class="screen-head"><h3>CV &amp; JD Studio</h3><span class="route" data-route="/studio">/studio</span></div>
+    <ul class="parts">
+      <li><span><b>Base CV</b> card with <b>Upload / Replace</b> (W1).</span></li>
+      <li><span><b>Score card</b>: gauge, target opportunity, band, matched and missing counts, export buttons.</span></li>
+      <li><span><b>Job description</b> box (manual JD) or <b>Stored job description</b> (expand to read).</span></li>
+      <li><span><b>Summary tone</b> and <b>Tailor CV</b>.</span></li>
+      <li><span><b>JD &amp; gap analyzer</b>: keyword alignment and fit indicators. <b>CV builder</b>: block toggles, tailored summary, live preview.</span></li>
+    </ul>
+  </div>
+
+  <div class="screen" data-search="pipeline search board table region pills min rate stage chips add opportunity detail">
+    <div class="screen-head"><h3>Job Pipeline</h3><span class="route" data-route="/pipeline">/pipeline</span></div>
+    <ul class="parts">
+      <li><span><b>Search</b>, <b>Board / Table</b>, region pills, <b>Min rate</b> slider and stage chips. A stage chip is kept in the address, so <code>/pipeline?stage=offer</code> is a shareable view.</span></li>
+      <li><span><b>Add Opportunity</b> and the list or board, with a count of what is shown.</span></li>
+      <li><span><b>Detail panel</b> with <b>Move to stage</b> (W4).</span></li>
+    </ul>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Board column</th><th>Stage(s)</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Wishlist</strong></td><td class="k">sourced</td><td>Logged, nothing done yet</td></tr>
+          <tr><td><strong>CV Tailored</strong></td><td class="k">cv_tailored</td><td>A tailored CV exists for it</td></tr>
+          <tr><td><strong>Applied</strong></td><td class="k">applied</td><td>Submitted</td></tr>
+          <tr><td><strong>Interviewing</strong></td><td class="k">screening, interviewing</td><td>In conversation at any depth; dropping a card here sets <code>interviewing</code></td></tr>
+          <tr><td><strong>Offer</strong></td><td class="k">offer</td><td>Terms on the table</td></tr>
+          <tr><td><strong>Won / Active</strong></td><td class="k">contracted</td><td>Signed and billable</td></tr>
+          <tr><td colspan="3" style="color:var(--ink-faint)"><code>rejected</code> and <code>withdrawn</code> are off the board but stay in your data and the funnel.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="screen" data-search="planner timer day week strip category blocks backlog tasks time by category">
+    <div class="screen-head"><h3>Work &amp; Hunt Planner</h3><span class="route" data-route="/planner">/planner</span></div>
+    <ul class="parts">
+      <li><span><b>Timer bar</b>: idle, running (green) or paused (amber), with elapsed time.</span></li>
+      <li><span><b>Day / Week</b>, seven-day strip, category chips.</span></li>
+      <li><span><b>Blocks</b> with category colour, duration and billable badge; done and start-timer buttons.</span></li>
+      <li><span><b>Backlog</b> of tasks with <b>New task</b>; overdue tasks are flagged. <b>Time by category</b> totals.</span></li>
+    </ul>
+  </div>
+
+  <div class="screen" data-search="finance total billed collected outstanding overdue realised fx remittance flow ledger search status filter invoice detail wire routing">
+    <div class="screen-head"><h3>Income &amp; Invoicing</h3><span class="route" data-route="/finance">/finance</span></div>
+    <ul class="parts">
+      <li><span><b>Totals</b>: Total billed (this FY), Collected (credited in INR), Outstanding, Overdue, Realised FX (versus rate at issue).</span></li>
+      <li><span><b>Remittance flow</b>: draft → sent → paid → FIRC due, with counts, and a <b>Tax vault</b> link.</span></li>
+      <li><span><b>Search</b> by invoice number or client, status chips, and the <b>Invoice ledger</b>.</span></li>
+      <li><span><b>Invoice panel</b>: subtotal, total, settled INR, realised FX, wire routing (bank, SWIFT, correspondent, account, purpose code), dates, FIRC reference, and the actions in W6–W7.</span></li>
+    </ul>
+  </div>
+
+  <div class="screen" data-search="tax vault receipts from ledger override 44ada headroom utilisation gst lut regime arbitrage advance tax deduction ledger">
+    <div class="screen-head"><h3>Tax &amp; Compliance Vault</h3><span class="route" data-route="/tax">/tax</span></div>
+    <ul class="parts">
+      <li><span><b>Gross receipts</b> for the financial year, marked <b>From ledger</b> (computed from paid invoices) or <b>Override</b>.</span></li>
+      <li><span><b>Section 44ADA</b>: ceiling, headroom, utilisation and deemed profit.</span></li>
+      <li><span><b>GST &amp; LUT</b>: LUT <span class="chip c-money">Active</span> or <span class="chip c-alert">Not on file</span>, reference, valid to, FIRCs pending.</span></li>
+      <li><span><b>Regime arbitrage</b>: old and new regime side by side; the cheaper one is marked <b>Best</b>.</span></li>
+      <li><span><b>Advance tax</b> (W8) and <b>Deduction ledger</b> (W9).</span></li>
+    </ul>
+  </div>
+</section>
+
+<hr>
+
+<!-- ============================================================ -->
+<section id="money">
+  <p class="eyebrow">Reference</p>
+  <h2>Money and currency rules</h2>
+  <div data-search="fx rate pinned issue invoice gain loss short over realised">
+    <h3>The FX rate is pinned when the invoice is created</h3>
+    <p>SoloOps records a live exchange rate the moment an invoice is created. When you record payment, the INR you received is compared with that pinned rate, not today's rate. The difference is your realised FX gain or loss, shown on Finance.</p>
+    <p>So a client who paid exactly can still show as slightly short or over: the currency moved between issue and payment. That is a real result, not an error.</p>
+  </div>
+  <div data-search="minor units paise cents integer rounding">
+    <h3>Amounts are stored in minor units</h3>
+    <p>Every amount is an integer in the currency's smallest unit (paise, cents). You type and read ordinary decimals; totals never drift from floating-point rounding.</p>
+  </div>
+  <div data-search="drive folders documents storage tailored cvs invoices firc tax receipts">
+    <h3>Where documents go</h3>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Google Drive folder</th><th>Holds</th></tr></thead>
+        <tbody>
+          <tr><td class="k">SoloOps / 01_Tailored_CVs</td><td>Every CV saved from the Studio</td></tr>
+          <tr><td class="k">SoloOps / 02_Invoices</td><td>Invoice PDFs</td></tr>
+          <tr><td class="k">SoloOps / 03_FIRC_and_Tax_Receipts</td><td>Challans and expense receipts</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Saving an unchanged document again updates the existing file, so its link stays the same. Deleting a record in SoloOps does not delete the Drive file.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="tax-rules">
+  <p class="eyebrow">Reference</p>
+  <h2>Statutory figures, FY 2026-27</h2>
+  <div class="scroller" data-search="44ada ceiling 50 lakh 75 lakh cash receipts 5% deemed profit gst threshold 20 lakh">
+    <table>
+      <thead><tr><th>Rule</th><th>Value</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>44ADA receipts ceiling</td><td class="num">₹50,00,000</td><td>Standard limit</td></tr>
+        <tr><td>Higher ceiling</td><td class="num">₹75,00,000</td><td>While cash receipts stay within 5%</td></tr>
+        <tr><td>Deemed profit</td><td class="num">50%</td><td>Of gross receipts</td></tr>
+        <tr><td>GST registration (services)</td><td class="num">₹20,00,000</td><td>Threshold</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="scroller" data-search="advance tax due dates june september december march cumulative 15 45 75 100">
+    <table>
+      <thead><tr><th>Instalment</th><th>Due</th><th>Cumulative share of the year's tax</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Q1</td><td class="num">15 Jun 2026</td><td class="num">15%</td></tr>
+        <tr><td class="k">Q2</td><td class="num">15 Sep 2026</td><td class="num">45%</td></tr>
+        <tr><td class="k">Q3</td><td class="num">15 Dec 2026</td><td class="num">75%</td></tr>
+        <tr><td class="k">Q4</td><td class="num">15 Mar 2027</td><td class="num">100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note danger" data-search="not tax advice accountant ca verified">
+    <span class="tag">Not tax advice</span>
+    <p>These figures are a dated rule set that has <strong>not been signed off by a chartered accountant</strong>. Use the Vault to stay organised, then have an accountant confirm the numbers before you file or pay.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="reckoner">
+  <p class="eyebrow">Reference</p>
+  <h2>Ready reckoner</h2>
+  <div class="scroller" data-search="values enums stages statuses categories units regions priority tone band">
+    <table>
+      <thead><tr><th>Set</th><th>Values</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pipeline stages</strong></td><td class="k">sourced · cv_tailored · applied · screening · interviewing · offer · contracted · rejected · withdrawn</td></tr>
+        <tr><td><strong>Remote regions</strong></td><td class="k">global · us_overlap · eu · apac · other</td></tr>
+        <tr><td><strong>Invoice status</strong></td><td class="k">draft · sent · viewed · partially_paid · paid · overdue · void</td></tr>
+        <tr><td><strong>Line item units</strong></td><td class="k">hour · day · month · item</td></tr>
+        <tr><td><strong>FIRC states</strong></td><td class="k">not_applicable · pending_inward · inward_received · firc_issued</td></tr>
+        <tr><td><strong>Planner categories</strong></td><td class="k">job_hunt · client_delivery · interview_prep · admin_tax</td></tr>
+        <tr><td><strong>Block status</strong></td><td class="k">planned · in_progress · done · skipped</td></tr>
+        <tr><td><strong>Task priority</strong></td><td class="k">low · normal · high · urgent</td></tr>
+        <tr><td><strong>Summary tones</strong></td><td class="k">executive · technical · concise · impact</td></tr>
+        <tr><td><strong>ATS bands</strong></td><td class="k">strong · moderate · weak</td></tr>
+        <tr><td><strong>Keyword status</strong></td><td class="k">matched · weak · missing</td></tr>
+        <tr><td><strong>Fit verdict</strong></td><td class="k">pass · partial · gap</td></tr>
+        <tr><td><strong>CV block types</strong></td><td class="k">experience · project · education · certification · skill_group</td></tr>
+        <tr><td><strong>Deduction categories</strong></td><td class="k">cloud_ai_subscriptions · hardware · coworking_internet · professional_fees · travel · training · software_licenses · other</td></tr>
+        <tr><td><strong>Instalment status</strong></td><td class="k">paid · due_soon · overdue · upcoming</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr>
+
+<!-- ============================================================ -->
+<section id="snags">
+  <p class="eyebrow">When something looks wrong</p>
+  <h2>Snags and fixes</h2>
+  <div class="duo">
+    <div class="mini" data-search="region filter empty nothing global us overlap eu apac">
+      <h4>A region pill shows nothing</h4>
+      <p>The New Job form has no region field, so opportunities created in the app have no region and match no region pill.</p>
+      <span class="fix">Use <strong>All regions</strong>.</span>
+    </div>
+    <div class="mini" data-search="greyed out no jd on file studio cannot select">
+      <h4>A role says "(no JD on file)" in the Studio</h4>
+      <p>It was created without a job description, and the JD cannot be added afterwards from the app.</p>
+      <span class="fix">Choose <strong>Paste a JD manually…</strong> and score it that way, or log the role again with its JD.</span>
+    </div>
+    <div class="mini" data-search="tailored card did not move cv tailored column stage">
+      <h4>I tailored a CV but the card did not move</h4>
+      <p>Tailoring updates the ATS score but never changes the stage.</p>
+      <span class="fix">Move it to CV Tailored on the Pipeline (W4).</span>
+    </div>
+    <div class="mini" data-search="ats scores disappeared cleared no scan">
+      <h4>All my ATS scores disappeared</h4>
+      <p>You replaced your base CV. Old scores were measured against the old CV, so they are cleared.</p>
+      <span class="fix">Re-run W3 for the roles you are pursuing.</span>
+    </div>
+    <div class="mini" data-search="invoice not outstanding draft overdue reminder sent">
+      <h4>A new invoice is missing from Outstanding</h4>
+      <p>Invoices are created as drafts and the app has no "mark as sent" button yet. Drafts are not counted as outstanding and never trigger overdue reminders.</p>
+      <span class="fix">Record payment when it arrives (W7); that works from draft. Chase unpaid drafts yourself.</span>
+    </div>
+    <div class="mini" data-search="payment short over paid in full fx">
+      <h4>A payment reads short although the client paid in full</h4>
+      <p>It is compared with the rate pinned at issue; the currency moved.</p>
+      <span class="fix">Nothing to fix. It shows as realised FX.</span>
+    </div>
+    <div class="mini" data-search="lut warning pdf zero rated">
+      <h4>The invoice PDF has an LUT warning</h4>
+      <p>No active Letter of Undertaking is on file.</p>
+      <span class="fix">Check GST &amp; LUT in the Tax Vault before sending.</span>
+    </div>
+    <div class="mini" data-search="heuristics badge summary not rewritten ai">
+      <h4>Tailoring shows "Heuristics"</h4>
+      <p>The AI rewriting service did not answer, so you got the score with your original wording.</p>
+      <span class="fix">Run it again later.</span>
+    </div>
+    <div class="mini" data-search="follow up set next action date cannot">
+      <h4>I can't set a follow-up date</h4>
+      <p>Follow-ups can be read and cleared in the app but not yet created or edited.</p>
+      <span class="fix">Add a task with a due date in the Planner instead (W5).</span>
+    </div>
+    <div class="mini" data-search="slow first load cold start">
+      <h4>The first screen after a break is slow</h4>
+      <p>The service sleeps when idle and wakes on the first request.</p>
+      <span class="fix">Wait a few seconds; later loads are quick.</span>
+    </div>
+    <div class="mini" data-search="clicks ignored panel open backdrop esc">
+      <h4>Clicks do nothing</h4>
+      <p>A panel is open and its backdrop covers the page.</p>
+      <span class="fix">Press <kbd>Esc</kbd>.</span>
+    </div>
+    <div class="mini" data-search="error request id retry">
+      <h4>An error shows a request ID</h4>
+      <p>The ID identifies that request in the server logs.</p>
+      <span class="fix">Press <strong>Retry</strong>; if it persists, note the ID when you report it.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="whats-new">
+  <p class="eyebrow">Running manual</p>
+  <h2>What's new</h2>
+  <p class="lede">This manual is updated with every release that changes what you see. Newest first.</p>
+  <ol class="log" data-search="changelog release notes what's new updates edition">
+    <li>
+      <time datetime="2026-12-07">7 Dec 2026 · Edition 2</time>
+      <h4>Manual moves into the app</h4>
+      <ul>
+        <li>The Field Manual opens from the <strong>?</strong> button in the header and the <strong>Field Manual</strong> link in the navigation rail, and searches as you type.</li>
+        <li>Rewritten around ten step-by-step workflows with screen schematics.</li>
+        <li>New in the Studio guide: queue missing keywords for emphasis and see the projected score before re-running (W3).</li>
+        <li>Corrected: tailoring does not move a card; Log Time takes a start time and minutes; the Planner has Day and Week views; clients are created with name, country, currency and export status.</li>
+      </ul>
+    </li>
+    <li>
+      <time datetime="2026-12-07">7 Dec 2026</time>
+      <h4>Notifications and account menu</h4>
+      <ul>
+        <li>Bell in the header for follow-ups, invoices and advance tax that are due or overdue.</li>
+        <li>Account menu with your profile, currencies and <strong>Sign out</strong>.</li>
+      </ul>
+    </li>
+    <li>
+      <time datetime="2026-12-06">6 Dec 2026</time>
+      <h4>My base CV, and a steadier pipeline board</h4>
+      <ul>
+        <li>Import your CV from PDF, DOCX or pasted text, review it, then replace the scoring profile (W1).</li>
+        <li>The board scrolls inside its own card and fits the window; moving a card between stages no longer fails.</li>
+        <li>Panels open above everything else instead of being clipped.</li>
+      </ul>
+    </li>
+    <li>
+      <time datetime="2026-12-06">6 Dec 2026 · Edition 1</time>
+      <h4>First field manual</h4>
+      <ul><li>Screens, money rules and statutory figures documented as a standalone page.</li></ul>
+    </li>
+  </ol>
+</section>
+
+<footer>
+  <p>SoloOps Field Manual · Edition 2 · 7 December 2026. Built from the application's own code and schema, so the labels and values here are the ones the app uses. Statutory figures are an unverified FY 2026-27 rule set.</p>
+</footer>
+
+</main>
+</div>
+
+<script src="manual.js"></script>
+</body>
+</html>

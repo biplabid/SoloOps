@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-fixed": "#dae2fd", "surface": "#f8f9ff", "surface-container-low": "#eff4ff", "error": "#ba1a1a", "on-primary-container": "#dad7ff", "on-secondary-container": "#5c647a", "on-surface-variant": "#464555", "on-tertiary-container": "#67f4b7", "surface-tint": "#4d44e3", "surface-container": "#e5eeff", "on-primary-fixed-variant": "#3323cc", "surface-bright": "#f8f9ff", "primary": "#3525cd", "on-error-container": "#93000a", "on-secondary": "#ffffff", "error-container": "#ffdad6", "inverse-surface": "#213145", "background": "#f8f9ff", "outline-variant": "#c7c4d8", "on-secondary-fixed": "#131b2e", "on-tertiary": "#ffffff", "primary-fixed-dim": "#c3c0ff", "surface-dim": "#cbdbf5", "on-surface": "#0b1c30", "tertiary-container": "#006e4b", "on-secondary-fixed-variant": "#3f465c", "inverse-primary": "#c3c0ff", "outline": "#777587", "on-primary": "#ffffff", "tertiary": "#005338", "on-background": "#0b1c30", "secondary-container": "#dae2fd", "tertiary-fixed-dim": "#4edea3", "on-primary-fixed": "#0f0069", "on-error": "#ffffff", "inverse-on-surface": "#eaf1ff", "surface-container-high": "#dce9ff", "surface-container-highest": "#d3e4fe", "on-tertiary-fixed-variant": "#005236", "surface-variant": "#d3e4fe", "secondary-fixed-dim": "#bec6e0", "surface-container-lowest": "#ffffff", "tertiary-fixed": "#6ffbbe", "primary-fixed": "#e2dfff", "primary-container": "#4f46e5", "secondary": "#565e74", "on-tertiary-fixed": "#002113" }, borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, spacing: { "space-xl": "1.5rem", "margin-desktop": "1.5rem", "gutter-desktop": "1.25rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "0.75rem", "margin": "1rem", "gutter": "1rem", "space-lg": "1rem" }, fontFamily: { "headline-lg": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "metric-display-mobile": ["JetBrains Mono"], "body-sm": ["Inter"], "metric-display": ["JetBrains Mono"], "headline-md": ["Plus Jakarta Sans"], "label-mono-md": ["JetBrains Mono"], "label-mono-xs": ["JetBrains Mono"], "label-ui": ["Inter"], "body-md": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"] }, fontSize: { "headline-lg": ["22px", { lineHeight: "28px", fontWeight: "600" }], "headline-xl": ["30px", { lineHeight: "38px", fontWeight: "700" }], "body-lg": ["15px", { lineHeight: "22px", fontWeight: "400" }], "metric-display-mobile": ["20px", { lineHeight: "26px", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "metric-display": ["26px", { lineHeight: "32px", fontWeight: "600" }], "headline-md": ["18px", { lineHeight: "24px", fontWeight: "600" }], "label-mono-md": ["12px", { lineHeight: "16px", fontWeight: "500" }], "label-mono-xs": ["10px", { lineHeight: "12px", fontWeight: "500" }], "label-ui": ["11px", { lineHeight: "14px", fontWeight: "600" }], "body-md": ["13px", { lineHeight: "18px", fontWeight: "400" }], "headline-xl-mobile": ["24px", { lineHeight: "32px", fontWeight: "700" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="SoloOps Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBoepbvugr8hF1tP1Nyh4PlwWqrgc0dMDvyWYqPYydVt0UBctq3UhWheWxktFSuf6RF4iyP5mANta4CUqFBZSDAqkUIeAZFQVUVo63CyyGYENog3qAs16Ky0VI92YkJpEF1CmKVHM7p5mMCRzRZPpr37Uvzr9fuUsv3-GkBbqiVhDyH_q8CRrBgHl8bqWNKma_kn3q6pKrSyqSf05DX2R1TY-T4FpZKGTauge3u4jLj"/><div class="flex flex-col truncate"><span class="font-headline-md text-headline-md tracking-tight text-on-surface truncate">SoloOps</span><span class="font-label-ui text-label-ui text-on-surface-variant uppercase tracking-wider truncate">Finance Vault</span></div></div><div class="flex items-center gap-space-xs"><div class="inline-flex items-center bg-surface-container rounded-lg p-0.5" role="group"><button class="px-1.5 py-0.5 rounded-lg bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.06)] font-label-mono-xs text-label-mono-xs font-semibold text-primary transition-all" type="button">USD $</button><button class="px-1.5 py-0.5 rounded-lg font-label-mono-xs text-label-mono-xs text-on-surface-variant hover:text-on-surface transition-all" type="button">INR ₹</button></div><button class="h-8 px-space-sm bg-primary-container text-on-primary rounded-lg font-body-md text-body-md font-medium flex items-center gap-1 shadow-[0_1px_4px_rgba(79,70,229,0.25)] hover:opacity-95 transition-opacity" type="button"><span class="material-symbols-outlined text-[16px]">add</span><span class="font-label-ui text-label-ui uppercase tracking-wide">New</span></button><button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-error rounded-full"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-8 space-y-4">
+<!-- Top Executive Snapshot Header -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">Compliance &amp; Tax Vault</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-lg bg-surface-container-high text-primary font-label-mono-xs text-label-mono-xs font-semibold">FY 2024-25</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Indian Solo Tech &amp; Consulting Desk • Section 44ADA Presumptive</span>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors shadow-sm" title="CA Audit Export" type="button">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+</button>
+</div>
+<!-- Primary Stat Card 1: Gross Receipts vs 44ADA Limit -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-3 relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-ui text-label-ui uppercase tracking-wider">
+<span>Gross Receipts vs Sec 44ADA</span>
+<button class="text-on-surface-variant/70 hover:text-primary transition-colors" onclick="alert('Section 44ADA applies to eligible technical consultants and freelancers with total gross receipts up to ₹75 Lakhs (with &lt;=5% cash receipts), allowing a 50% flat presumptive expense deduction.')" type="button">
+<span class="material-symbols-outlined text-[14px]">info</span>
+</button>
+</div>
+<div class="flex items-baseline gap-1.5 mt-0.5">
+<span class="font-metric-display text-metric-display text-on-surface font-bold tracking-tight">₹32,25,600</span>
+<span class="font-label-mono-md text-label-mono-md text-on-surface-variant">/ ₹75,00,000</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-tertiary-container/15 text-tertiary font-label-mono-xs text-label-mono-xs font-semibold">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+        Safe under 44ADA
+      </span>
+</div>
+<!-- Progress Meter -->
+<div class="space-y-1">
+<div class="flex justify-between font-label-mono-xs text-label-mono-xs text-on-surface-variant">
+<span>43.0% Limit Utilized</span>
+<span class="font-medium text-tertiary">₹42,74,400 headroom</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-700 ease-out" style="width: 43%;"></div>
+</div>
+</div>
+<!-- 50% Rule Micro Banner -->
+<div class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">calculate</span>
+<div class="flex flex-col">
+<span class="font-label-ui text-label-ui text-on-surface font-medium">50% Presumptive Profit Rule</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Flat deductible business expenses without audit</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-ui text-label-ui text-on-surface-variant block uppercase text-[9px]">Taxable Base</span>
+<span class="font-label-mono-md text-label-mono-md font-semibold text-primary">₹16,12,800</span>
+</div>
+</div>
+</div>
+<!-- Dual Compliance Pods (LUT & Tax Savings Comparison) -->
+<div class="grid grid-cols-1 gap-space-sm">
+<!-- Pod A: GST Export Threshold & LUT Monitor -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<div class="w-7 h-7 rounded-lg bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[17px]">gavel</span>
+</div>
+<div>
+<div class="font-label-ui text-label-ui text-on-surface-variant uppercase tracking-wider">GST Zero-Rated Exports</div>
+<div class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight">₹32.25L Turnover</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-tertiary-container/15 text-tertiary font-label-mono-xs text-label-mono-xs font-semibold">
+<span class="material-symbols-outlined text-[12px]">security</span>
+          LUT Active
+        </span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low flex flex-col space-y-1">
+<div class="flex justify-between items-center text-on-surface">
+<span class="font-body-sm text-body-sm text-on-surface-variant">ARN Reference</span>
+<span class="font-label-mono-xs text-label-mono-xs font-semibold tracking-wider text-primary">AD270324001928K</span>
+</div>
+<div class="flex justify-between items-center text-on-surface">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Export Tax Rule</span>
+<span class="font-label-mono-xs text-label-mono-xs font-medium text-tertiary">Zero-rated under Letter of Undertaking (0% IGST)</span>
+</div>
+<div class="w-full pt-1 flex items-center justify-between font-label-mono-xs text-[10px] text-on-surface-variant">
+<span>₹20L Domestic Threshold Crossed</span>
+<span class="text-on-surface font-medium">Valid till 31 Mar 2025</span>
+</div>
+</div>
+</div>
+<!-- Pod B: Tax Regime Arbitrage -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<div class="w-7 h-7 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[17px]">balance</span>
+</div>
+<div>
+<div class="font-label-ui text-label-ui text-on-surface-variant uppercase tracking-wider">Regime Arbitrage</div>
+<div class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight">Sec 44ADA vs Actual P&amp;L</div>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-lg bg-tertiary-container/15 text-tertiary font-label-mono-xs text-label-mono-xs font-semibold">
+            Save ₹57,800
+          </span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2 rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-ui text-label-ui text-primary font-medium">Presumptive 44ADA</span>
+<span class="font-metric-display-mobile text-metric-display-mobile text-on-surface font-bold mt-0.5">₹1,84,200</span>
+<span class="font-label-mono-xs text-[9px] text-on-surface-variant mt-0.5">50% deem profit, no books</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-ui text-label-ui text-on-surface-variant font-medium">Itemized P&amp;L (Audit)</span>
+<span class="font-metric-display-mobile text-metric-display-mobile text-secondary font-bold mt-0.5">₹2,42,000</span>
+<span class="font-label-mono-xs text-[9px] text-on-surface-variant mt-0.5">Requires CA audit fee</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Advance Tax Tracker (4 Quarters) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<div class="font-headline-md text-headline-md text-on-surface font-semibold">Advance Tax Schedule</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Mandatory quarterly compliance (Sec 208/211)</span>
+</div>
+<button class="px-2 py-1 rounded-lg bg-surface-container text-primary font-label-mono-xs text-label-mono-xs font-semibold flex items-center gap-1 hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">receipt_long</span>
+        Summary
+      </button>
+</div>
+<!-- Timeline Cards -->
+<div class="space-y-2">
+<!-- Q1 Paid -->
+<div class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-start gap-2.5 min-w-0">
+<div class="w-6 h-6 rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[15px]">done</span>
+</div>
+<div class="flex flex-col min-w-0 truncate">
+<div class="flex items-center gap-1.5">
+<span class="font-label-ui text-label-ui font-semibold text-on-surface">Q1 Installment (15%)</span>
+<span class="font-label-mono-xs text-[9px] text-tertiary">PAID</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Due Jun 15 • CIN: 0029384910</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-label-mono-md text-label-mono-md font-semibold text-on-surface">₹27,630</span>
+<span class="font-label-mono-xs text-[10px] text-tertiary block">Settled Jun 12</span>
+</div>
+</div>
+<!-- Q2 Paid -->
+<div class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-start gap-2.5 min-w-0">
+<div class="w-6 h-6 rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[15px]">done</span>
+</div>
+<div class="flex flex-col min-w-0 truncate">
+<div class="flex items-center gap-1.5">
+<span class="font-label-ui text-label-ui font-semibold text-on-surface">Q2 Installment (45%)</span>
+<span class="font-label-mono-xs text-[9px] text-tertiary">PAID</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Due Sep 15 • CIN: 0948271034</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-label-mono-md text-label-mono-md font-semibold text-on-surface">₹55,260</span>
+<span class="font-label-mono-xs text-[10px] text-tertiary block">Settled Sep 14</span>
+</div>
+</div>
+<!-- Q3 Action Required (Due Soon) -->
+<div class="p-2.5 rounded-lg bg-secondary-container/20 space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-ui text-label-ui font-bold text-on-surface">Q3 Installment (75%)</span>
+<span class="inline-flex items-center px-1.5 py-0.2 rounded-lg bg-error-container text-error font-label-mono-xs text-[9px] font-bold">
+                  DUE IN 18 DAYS
+                </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Due Date: 15 Dec 2024</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-mono-md text-label-mono-md font-bold text-primary">₹42,500</span>
+<span class="font-label-mono-xs text-[10px] text-on-surface-variant block">Cumulative balance</span>
+</div>
+</div>
+<!-- Savings Pot Metric & CTA Upload -->
+<div class="p-2 rounded-lg bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[17px]">savings</span>
+<div class="flex flex-col">
+<span class="font-label-mono-xs text-label-mono-xs font-medium text-on-surface">78% Set Aside in Vault Pot</span>
+<span class="font-label-mono-xs text-[9px] text-on-surface-variant">₹33,150 ready in liquid bank</span>
+</div>
+</div>
+<button class="h-6 px-2 rounded-lg bg-primary-container text-on-primary font-label-mono-xs text-label-mono-xs font-medium flex items-center gap-1 hover:opacity-90 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[13px]">upload_file</span>
+            Upload Challan
+          </button>
+</div>
+</div>
+<!-- Q4 Upcoming -->
+<div class="p-2.5 rounded-lg bg-surface-container-low/60 flex items-center justify-between opacity-85">
+<div class="flex items-center gap-2.5">
+<div class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[15px]">event</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-ui text-label-ui font-medium text-on-surface">Q4 Final Settlement (100%)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Due Mar 15, 2025</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-mono-md text-label-mono-md font-medium text-on-surface">₹58,810</span>
+<span class="font-label-mono-xs text-[10px] text-on-surface-variant block">Projected balance</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Deduction Ledger & Actual Expense Log -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div>
+<div class="font-headline-md text-headline-md text-on-surface font-semibold">Logged Operating Expenses</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Records kept for GST ITC &amp; asset depreciation log</span>
+</div>
+<button class="h-7 px-2 rounded-lg bg-surface-container text-primary font-label-ui text-label-ui font-semibold flex items-center gap-1 hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">add</span>
+        Add Bill
+      </button>
+</div>
+<!-- Category Expense List -->
+<div class="space-y-2">
+<!-- Item 1: Cloud & AI Subscriptions -->
+<div class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-primary-container/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-medium text-on-surface truncate">Cloud, LLMs &amp; Dev Tools</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">OpenAI API, Claude Team, AWS Mumbai, GitHub</span>
+</div>
+</div>
+<div class="text-right shrink-0 pl-2">
+<span class="font-label-mono-md text-label-mono-md font-bold text-on-surface">₹48,200</span>
+<span class="inline-flex items-center gap-0.5 text-tertiary font-label-mono-xs text-[10px] block">
+<span class="material-symbols-outlined text-[10px]">receipt</span> 14 receipts
+          </span>
+</div>
+</div>
+<!-- Item 2: Hardware Setup -->
+<div class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">laptop_mac</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-medium text-on-surface truncate">Hardware &amp; Workstation Setup</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">MacBook Pro M3 Max, Dell 32" 4K Monitor</span>
+</div>
+</div>
+<div class="text-right shrink-0 pl-2">
+<span class="font-label-mono-md text-label-mono-md font-bold text-on-surface">₹1,95,000</span>
+<span class="font-label-mono-xs text-[10px] text-on-surface-variant block">40% Deprec. Log</span>
+</div>
+</div>
+<!-- Item 3: Coworking & Gigabit Fiber -->
+<div class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/15 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">wifi</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-medium text-on-surface truncate">Coworking Space &amp; Dual ISP</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">WeWork Dedicated Desk, Airtel Business Fiber</span>
+</div>
+</div>
+<div class="text-right shrink-0 pl-2">
+<span class="font-label-mono-md text-label-mono-md font-bold text-on-surface">₹38,400</span>
+<span class="inline-flex items-center gap-0.5 text-tertiary font-label-mono-xs text-[10px] block">
+<span class="material-symbols-outlined text-[10px]">check</span> GST ITC Logged
+          </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Statutory Alert Pill & Quick Actions -->
+<div class="p-3 rounded-xl bg-surface-container-high flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0">verified_user</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-ui text-label-ui text-on-surface font-semibold">CA Review &amp; ITR-4 Prep</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Next quarterly mock assessment scheduled for Jan 08</span>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded-lg bg-primary text-on-primary font-label-mono-xs text-label-mono-xs font-semibold shrink-0 shadow-sm hover:opacity-95 transition-opacity" type="button">
+      Sync Tally/Zoho
+    </button>
+</div>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] text-on-surface-variant transition-colors" data-path="command-overview" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Command</span></a><a class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] text-on-surface-variant transition-colors" data-path="tailoring-studio" href="#"><span class="material-symbols-outlined text-[22px]">auto_awesome</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Studio</span></a><a class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] text-on-surface-variant transition-colors" data-path="pipeline-crm" href="#"><span class="material-symbols-outlined text-[22px]">view_kanban</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Pipeline</span></a><a class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] text-on-surface-variant transition-colors" data-path="work-planner" href="#"><span class="material-symbols-outlined text-[22px]">calendar_clock</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Planner</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] transition-colors text-primary-container font-semibold" data-path="finance-vault" href="#"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Finance</span></a></div></nav></body></html>

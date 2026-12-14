@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-fixed": "#dae2fd", "surface": "#f8f9ff", "surface-container-low": "#eff4ff", "error": "#ba1a1a", "on-primary-container": "#dad7ff", "on-secondary-container": "#5c647a", "on-surface-variant": "#464555", "on-tertiary-container": "#67f4b7", "surface-tint": "#4d44e3", "surface-container": "#e5eeff", "on-primary-fixed-variant": "#3323cc", "surface-bright": "#f8f9ff", "primary": "#3525cd", "on-error-container": "#93000a", "on-secondary": "#ffffff", "error-container": "#ffdad6", "inverse-surface": "#213145", "background": "#f8f9ff", "outline-variant": "#c7c4d8", "on-secondary-fixed": "#131b2e", "on-tertiary": "#ffffff", "primary-fixed-dim": "#c3c0ff", "surface-dim": "#cbdbf5", "on-surface": "#0b1c30", "tertiary-container": "#006e4b", "on-secondary-fixed-variant": "#3f465c", "inverse-primary": "#c3c0ff", "outline": "#777587", "on-primary": "#ffffff", "tertiary": "#005338", "on-background": "#0b1c30", "secondary-container": "#dae2fd", "tertiary-fixed-dim": "#4edea3", "on-primary-fixed": "#0f0069", "on-error": "#ffffff", "inverse-on-surface": "#eaf1ff", "surface-container-high": "#dce9ff", "surface-container-highest": "#d3e4fe", "on-tertiary-fixed-variant": "#005236", "surface-variant": "#d3e4fe", "secondary-fixed-dim": "#bec6e0", "surface-container-lowest": "#ffffff", "tertiary-fixed": "#6ffbbe", "primary-fixed": "#e2dfff", "primary-container": "#4f46e5", "secondary": "#565e74", "on-tertiary-fixed": "#002113" }, borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, spacing: { "space-xl": "1.5rem", "margin-desktop": "1.5rem", "gutter-desktop": "1.25rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "0.75rem", "margin": "1rem", "gutter": "1rem", "space-lg": "1rem" }, fontFamily: { "headline-lg": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "metric-display-mobile": ["JetBrains Mono"], "body-sm": ["Inter"], "metric-display": ["JetBrains Mono"], "headline-md": ["Plus Jakarta Sans"], "label-mono-md": ["JetBrains Mono"], "label-mono-xs": ["JetBrains Mono"], "label-ui": ["Inter"], "body-md": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"] }, fontSize: { "headline-lg": ["22px", { lineHeight: "28px", fontWeight: "600" }], "headline-xl": ["30px", { lineHeight: "38px", fontWeight: "700" }], "body-lg": ["15px", { lineHeight: "22px", fontWeight: "400" }], "metric-display-mobile": ["20px", { lineHeight: "26px", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "metric-display": ["26px", { lineHeight: "32px", fontWeight: "600" }], "headline-md": ["18px", { lineHeight: "24px", fontWeight: "600" }], "label-mono-md": ["12px", { lineHeight: "16px", fontWeight: "500" }], "label-mono-xs": ["10px", { lineHeight: "12px", fontWeight: "500" }], "label-ui": ["11px", { lineHeight: "14px", fontWeight: "600" }], "body-md": ["13px", { lineHeight: "18px", fontWeight: "400" }], "headline-xl-mobile": ["24px", { lineHeight: "32px", fontWeight: "700" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="SoloOps Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBoepbvugr8hF1tP1Nyh4PlwWqrgc0dMDvyWYqPYydVt0UBctq3UhWheWxktFSuf6RF4iyP5mANta4CUqFBZSDAqkUIeAZFQVUVo63CyyGYENog3qAs16Ky0VI92YkJpEF1CmKVHM7p5mMCRzRZPpr37Uvzr9fuUsv3-GkBbqiVhDyH_q8CRrBgHl8bqWNKma_kn3q6pKrSyqSf05DX2R1TY-T4FpZKGTauge3u4jLj"/><div class="flex flex-col truncate"><span class="font-headline-md text-headline-md tracking-tight text-on-surface truncate">SoloOps</span><span class="font-label-ui text-label-ui text-on-surface-variant uppercase tracking-wider truncate">Work Planner</span></div></div><div class="flex items-center gap-space-xs"><div class="inline-flex items-center bg-surface-container rounded-lg p-0.5" role="group"><button class="px-1.5 py-0.5 rounded-lg bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.06)] font-label-mono-xs text-label-mono-xs font-semibold text-primary transition-all" type="button">USD $</button><button class="px-1.5 py-0.5 rounded-lg font-label-mono-xs text-label-mono-xs text-on-surface-variant hover:text-on-surface transition-all" type="button">INR ₹</button></div><button class="h-8 px-space-sm bg-primary-container text-on-primary rounded-lg font-body-md text-body-md font-medium flex items-center gap-1 shadow-[0_1px_4px_rgba(79,70,229,0.25)] hover:opacity-95 transition-opacity" type="button"><span class="material-symbols-outlined text-[16px]">add</span><span class="font-label-ui text-label-ui uppercase tracking-wide">New</span></button><button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-error rounded-full"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full gap-space-md">
+<!-- Live Pomodoro & Billable Time Tracker Widget -->
+<section class="bg-inverse-surface text-inverse-on-surface rounded-xl p-space-md shadow-md relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-28 h-28 bg-primary/20 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between gap-space-xs mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-fixed opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary-fixed"></span>
+</span>
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-inverse-on-surface/70">Live Session Active</span>
+</div>
+<div class="bg-surface-container-highest/20 px-2 py-0.5 rounded-lg flex items-center gap-1 text-tertiary-fixed font-label-mono-xs text-label-mono-xs">
+<span class="material-symbols-outlined text-[13px]">paid</span>
+<span>$120/hr billable</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between gap-space-sm my-1">
+<div class="flex flex-col min-w-0">
+<span class="font-label-mono-xs text-label-mono-xs text-inverse-on-surface/60 uppercase tracking-widest truncate">Focused Target</span>
+<h2 class="font-headline-md text-headline-md font-semibold text-inverse-on-surface truncate">Acme Corp: Sprint 4 API Architecture</h2>
+</div>
+<div class="font-metric-display-mobile text-metric-display-mobile text-tertiary-fixed tracking-tight shrink-0 font-bold" id="liveTimerDisplay">
+        00:42:15
+      </div>
+</div>
+<!-- Micro Action Controls -->
+<div class="grid grid-cols-3 gap-space-xs mt-space-md pt-space-xs">
+<button class="h-8 bg-surface-container-highest/20 hover:bg-surface-container-highest/30 text-inverse-on-surface rounded-lg flex items-center justify-center gap-1 font-body-sm text-body-sm font-medium transition-all active:scale-95" id="pauseResumeBtn" type="button">
+<span class="material-symbols-outlined text-[15px]" id="pauseIcon">pause</span>
+<span id="pauseLabel">Pause</span>
+</button>
+<button class="h-8 bg-primary-container text-on-primary rounded-lg flex items-center justify-center gap-1 font-body-sm text-body-sm font-medium shadow-sm transition-all active:scale-95" id="stopLogBtn" type="button">
+<span class="material-symbols-outlined text-[15px]">stop_circle</span>
+<span>Stop &amp; Log</span>
+</button>
+<button class="h-8 bg-surface-container-highest/20 hover:bg-surface-container-highest/30 text-inverse-on-surface rounded-lg flex items-center justify-center gap-1 font-body-sm text-body-sm font-medium transition-all active:scale-95 truncate px-1" id="switchContextBtn" type="button">
+<span class="material-symbols-outlined text-[15px] text-tertiary-fixed">swap_horiz</span>
+<span class="truncate">Hunt Mode</span>
+</button>
+</div>
+</section>
+<!-- Segmented View Mode Controller -->
+<section class="flex items-center justify-between gap-space-sm">
+<div class="grid grid-cols-2 p-0.5 bg-surface-container-high rounded-xl w-full">
+<button class="py-1.5 px-space-sm rounded-lg bg-surface-container-lowest text-primary font-headline-md text-body-md font-semibold shadow-sm flex items-center justify-center gap-1.5 transition-all" id="tabCalendar" type="button">
+<span class="material-symbols-outlined text-[16px]">calendar_view_day</span>
+<span>Calendar Blocks</span>
+</button>
+<button class="py-1.5 px-space-sm rounded-lg text-on-surface-variant hover:text-on-surface font-body-md text-body-md font-medium flex items-center justify-center gap-1.5 transition-all" id="tabBacklog" type="button">
+<span class="material-symbols-outlined text-[16px]">checklist</span>
+<span>Categorized Backlog</span>
+</button>
+</div>
+</section>
+<!-- Calendar View Container -->
+<div class="flex flex-col gap-space-md w-full" id="calendarView">
+<!-- Day Selector Strip -->
+<div class="flex items-center justify-between gap-1 overflow-x-auto pb-1 scrollbar-none">
+<button class="flex-1 min-w-[58px] py-2 px-1 rounded-xl flex flex-col items-center justify-center bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+<span class="font-label-ui text-label-ui text-on-surface-variant/70 uppercase">Mon</span>
+<span class="font-label-mono-md text-label-mono-md font-semibold text-on-surface">25</span>
+</button>
+<button class="flex-1 min-w-[58px] py-2 px-1 rounded-xl flex flex-col items-center justify-center bg-primary-container text-on-primary shadow-sm" type="button">
+<span class="font-label-ui text-label-ui text-on-primary-container uppercase">Tue</span>
+<span class="font-label-mono-md text-label-mono-md font-bold">26</span>
+<span class="w-1 h-1 rounded-full bg-tertiary-fixed mt-0.5"></span>
+</button>
+<button class="flex-1 min-w-[58px] py-2 px-1 rounded-xl flex flex-col items-center justify-center bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+<span class="font-label-ui text-label-ui text-on-surface-variant/70 uppercase">Wed</span>
+<span class="font-label-mono-md text-label-mono-md font-semibold text-on-surface">27</span>
+</button>
+<button class="flex-1 min-w-[58px] py-2 px-1 rounded-xl flex flex-col items-center justify-center bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+<span class="font-label-ui text-label-ui text-on-surface-variant/70 uppercase">Thu</span>
+<span class="font-label-mono-md text-label-mono-md font-semibold text-on-surface">28</span>
+</button>
+<button class="flex-1 min-w-[58px] py-2 px-1 rounded-xl flex flex-col items-center justify-center bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+<span class="font-label-ui text-label-ui text-on-surface-variant/70 uppercase">Fri</span>
+<span class="font-label-mono-md text-label-mono-md font-semibold text-on-surface">29</span>
+</button>
+</div>
+<!-- Time Blocked Flow -->
+<div class="flex flex-col gap-space-sm relative">
+<!-- 08:30 AM Card (Job Hunt) -->
+<div class="flex items-start gap-space-sm group">
+<div class="w-14 pt-2 flex flex-col items-end shrink-0">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-medium">08:30 AM</span>
+<span class="font-label-mono-xs text-[9px] text-on-surface-variant/60">2.0 hrs</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex items-center justify-between gap-space-xs mb-1">
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-mono-xs text-label-mono-xs font-semibold uppercase tracking-wider">Job Hunt</span>
+<span class="flex items-center gap-0.5 text-on-surface-variant font-label-mono-xs text-label-mono-xs">
+<span class="material-symbols-outlined text-[13px] text-primary">done_all</span> 2 sent
+            </span>
+</div>
+<p class="font-headline-md text-body-md font-semibold text-on-surface leading-tight">Cold Outbound &amp; ATS Tailoring</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 line-clamp-1">Tailored for Coinbase Staff Infra &amp; Rippling lead engineer.</p>
+</div>
+</div>
+<!-- 11:00 AM Card (Client Delivery - In Progress highlight) -->
+<div class="flex items-start gap-space-sm group">
+<div class="w-14 pt-2 flex flex-col items-end shrink-0">
+<span class="font-label-mono-xs text-label-mono-xs text-tertiary font-bold">11:00 AM</span>
+<span class="font-label-mono-xs text-[9px] text-tertiary">2.5 hrs</span>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary-container"></div>
+<div class="flex items-center justify-between gap-space-xs mb-1">
+<span class="px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-mono-xs text-label-mono-xs font-semibold uppercase tracking-wider">Client Delivery</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-fixed-dim/40 text-tertiary font-label-mono-xs text-label-mono-xs font-semibold">Billable $300</span>
+</div>
+<div class="flex items-center justify-between">
+<p class="font-headline-md text-body-md font-semibold text-on-surface leading-tight">Acme Corp: GraphQL Federation Sprint</p>
+<span class="material-symbols-outlined text-tertiary animate-pulse text-[18px]">radio_button_checked</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Apollo Router subgraphs &amp; schema registry stitching.</p>
+</div>
+</div>
+<!-- 02:30 PM Card (Interview Prep) -->
+<div class="flex items-start gap-space-sm group">
+<div class="w-14 pt-2 flex flex-col items-end shrink-0">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-medium">02:30 PM</span>
+<span class="font-label-mono-xs text-[9px] text-on-surface-variant/60">1.0 hr</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-surface-tint"></div>
+<div class="flex items-center justify-between gap-space-xs mb-1">
+<span class="px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-mono-xs text-label-mono-xs font-semibold uppercase tracking-wider">Interview Prep</span>
+<span class="flex items-center gap-0.5 text-on-surface-variant font-label-mono-xs text-label-mono-xs">
+<span class="material-symbols-outlined text-[13px]">description</span> Notes attached
+            </span>
+</div>
+<p class="font-headline-md text-body-md font-semibold text-on-surface leading-tight">Stripe System Design Mock</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Idempotency keys, distributed ledger isolation, and replay queues.</p>
+</div>
+</div>
+<!-- 04:30 PM Card (Live Interview) -->
+<div class="flex items-start gap-space-sm group">
+<div class="w-14 pt-2 flex flex-col items-end shrink-0">
+<span class="font-label-mono-xs text-label-mono-xs text-error font-medium">04:30 PM</span>
+<span class="font-label-mono-xs text-[9px] text-on-surface-variant/60">1.0 hr</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="flex items-center justify-between gap-space-xs mb-1">
+<span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-label-mono-xs text-label-mono-xs font-semibold uppercase tracking-wider">Interview</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-label-mono-xs text-label-mono-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">videocam</span> G-Meet
+            </span>
+</div>
+<p class="font-headline-md text-body-md font-semibold text-on-surface leading-tight">Datadog Technical Screen</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Round 2: Distributed Tracing &amp; eBPF Telemetry with Director.</p>
+</div>
+</div>
+<!-- 06:00 PM Card (Admin/Tax) -->
+<div class="flex items-start gap-space-sm group">
+<div class="w-14 pt-2 flex flex-col items-end shrink-0">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-medium">06:00 PM</span>
+<span class="font-label-mono-xs text-[9px] text-on-surface-variant/60">45m</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex items-center justify-between gap-space-xs mb-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-mono-xs text-label-mono-xs font-semibold uppercase tracking-wider">Admin / Tax</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Banking Hub</span>
+</div>
+<p class="font-headline-md text-body-md font-semibold text-on-surface leading-tight">Record Inward FX Remittance &amp; FIRC</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Reconcile Stripe payouts, export Swift advices for GST compliance.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Backlog Tasks Quick Section -->
+<section class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">dynamic_feed</span>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface">Queue &amp; Sprint Backlog</h3>
+</div>
+<button class="h-7 px-2 bg-surface-container hover:bg-surface-container-high text-primary rounded-lg font-label-ui text-label-ui flex items-center gap-1 transition-colors" id="quickAddTaskBtn" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span> Add Task
+      </button>
+</div>
+<!-- Category Filters -->
+<div class="flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-none">
+<button class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label-mono-xs text-label-mono-xs font-semibold whitespace-nowrap" type="button">All (5)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-mono-xs text-label-mono-xs whitespace-nowrap" type="button">Client Delivery</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-mono-xs text-label-mono-xs whitespace-nowrap" type="button">Job Hunt</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-mono-xs text-label-mono-xs whitespace-nowrap" type="button">Interview Prep</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-mono-xs text-label-mono-xs whitespace-nowrap" type="button">Admin/Tax</button>
+</div>
+<!-- Checkable Task Item List -->
+<div class="flex flex-col gap-space-xs">
+<!-- Task 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm flex items-center justify-between gap-space-sm shadow-sm group">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline-variant text-[18px] cursor-grab">drag_indicator</span>
+<input class="w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-medium text-on-surface truncate">Submit 15-min Loom architecture walkthrough</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-mono-xs text-[9px] font-semibold">Client Delivery</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Acme Corp</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-label-mono-xs text-label-mono-xs bg-surface-container px-1.5 py-0.5 rounded text-on-surface-variant font-medium">45m</span>
+<span class="material-symbols-outlined text-[16px] text-error">priority_high</span>
+</div>
+</div>
+<!-- Task 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm flex items-center justify-between gap-space-sm shadow-sm group">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline-variant text-[18px] cursor-grab">drag_indicator</span>
+<input class="w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-medium text-on-surface truncate">Revise Cloudflare Workers micro-service proposal</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-primary-fixed text-on-primary-fixed font-label-mono-xs text-[9px] font-semibold">Job Hunt</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Upwork Enterprise</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-label-mono-xs text-label-mono-xs bg-surface-container px-1.5 py-0.5 rounded text-on-surface-variant font-medium">2h</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant/40">remove</span>
+</div>
+</div>
+<!-- Task 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm flex items-center justify-between gap-space-sm shadow-sm group">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline-variant text-[18px] cursor-grab">drag_indicator</span>
+<input checked="" class="w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-medium text-on-surface-variant line-through truncate">GST R-1 Inward Ledger Reconciliation</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface font-label-mono-xs text-[9px] font-semibold">Admin/Tax</span>
+<span class="font-label-mono-xs text-label-mono-xs text-tertiary">Completed</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-label-mono-xs text-label-mono-xs bg-surface-container px-1.5 py-0.5 rounded text-on-surface-variant font-medium">30m</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Quick Modal Trigger Panel -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm hidden flex items-end justify-center px-margin pb-safe" id="quickModal">
+<div class="bg-surface-container-lowest w-full rounded-t-2xl p-space-lg shadow-xl flex flex-col gap-space-md animate-in slide-in-from-bottom duration-200">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-md text-headline-md font-semibold text-on-surface">Time Block Quick Add</h4>
+<button class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant" id="closeQuickModal" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface-variant">Target Task Title</label>
+<input class="h-9 px-space-sm bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all" placeholder="e.g., Stripe Sandbox Webhook Integration" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface-variant">Category</label>
+<select class="h-9 px-space-sm bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface outline-none">
+<option>Client Delivery</option>
+<option>Job Hunt</option>
+<option>Interview Prep</option>
+<option>Admin/Tax</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface-variant">Duration Block</label>
+<select class="h-9 px-space-sm bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface outline-none">
+<option>45 Minutes</option>
+<option>1 Hour</option>
+<option>1.5 Hours</option>
+<option>2 Hours</option>
+</select>
+</div>
+</div>
+<button class="h-10 bg-primary-container text-on-primary rounded-xl font-headline-md text-body-md font-medium shadow-md hover:opacity-95 transition-opacity mt-space-xs" id="commitTaskBtn" type="button">
+        Schedule Block
+      </button>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    // Timer counter state
+    let seconds = 42 * 60 + 15;
+    let timerRunning = true;
+    const timerEl = document.getElementById('liveTimerDisplay');
+    const pauseBtn = document.getElementById('pauseResumeBtn');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const pauseLabel = document.getElementById('pauseLabel');
+
+    setInterval(() => {
+      if (!timerRunning) return;
+      seconds++;
+      const hrs = String(Math.floor(seconds / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+      const secs = String(seconds % 60).padStart(2, '0');
+      if (timerEl) {
+        timerEl.textContent = `${hrs}:${mins}:${secs}`;
+      }
+    }, 1000);
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', () => {
+        timerRunning = !timerRunning;
+        if (timerRunning) {
+          pauseIcon.textContent = 'pause';
+          pauseLabel.textContent = 'Pause';
+          pauseBtn.classList.remove('text-tertiary-fixed');
+        } else {
+          pauseIcon.textContent = 'play_arrow';
+          pauseLabel.textContent = 'Resume';
+          pauseBtn.classList.add('text-tertiary-fixed');
+        }
+      });
+    }
+
+    // Modal behavior
+    const quickAdd = document.getElementById('quickAddTaskBtn');
+    const modal = document.getElementById('quickModal');
+    const closeModal = document.getElementById('closeQuickModal');
+    const commitTask = document.getElementById('commitTaskBtn');
+
+    if (quickAdd && modal) {
+      quickAdd.addEventListener('click', () => modal.classList.remove('hidden'));
+    }
+    if (closeModal && modal) {
+      closeModal.addEventListener('click', () => modal.classList.add('hidden'));
+    }
+    if (commitTask && modal) {
+      commitTask.addEventListener('click', () => modal.classList.add('hidden'));
+    }
+
+    // Segmented tab switching state
+    const tabCal = document.getElementById('tabCalendar');
+    const tabBack = document.getElementById('tabBacklog');
+    if (tabCal && tabBack) {
+      tabCal.addEventListener('click', () => {
+        tabCal.className = 'py-1.5 px-space-sm rounded-lg bg-surface-container-lowest text-primary font-headline-md text-body-md font-semibold shadow-sm flex items-center justify-center gap-1.5 transition-all';
+        tabBack.className = 'py-1.5 px-space-sm rounded-lg text-on-surface-variant hover:text-on-surface font-body-md text-body-md font-medium flex items-center justify-center gap-1.5 transition-all';
+      });
+      tabBack.addEventListener('click', () => {
+        tabBack.className = 'py-1.5 px-space-sm rounded-lg bg-surface-container-lowest text-primary font-headline-md text-body-md font-semibold shadow-sm flex items-center justify-center gap-1.5 transition-all';
+        tabCal.className = 'py-1.5 px-space-sm rounded-lg text-on-surface-variant hover:text-on-surface font-body-md text-body-md font-medium flex items-center justify-center gap-1.5 transition-all';
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] text-on-surface-variant transition-colors" data-path="command-overview" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Command</span></a><a class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] text-on-surface-variant transition-colors" data-path="tailoring-studio" href="#"><span class="material-symbols-outlined text-[22px]">auto_awesome</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Studio</span></a><a class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] text-on-surface-variant transition-colors" data-path="pipeline-crm" href="#"><span class="material-symbols-outlined text-[22px]">view_kanban</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Pipeline</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] transition-colors text-primary-container font-semibold" data-path="work-planner" href="#"><span class="material-symbols-outlined text-[22px]">calendar_clock</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Planner</span></a><a class="flex-1 flex flex-col items-center justify-center py-1 min-h-[44px] text-on-surface-variant transition-colors" data-path="finance-vault" href="#"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span><span class="font-label-ui text-label-ui tracking-tight mt-0.5">Finance</span></a></div></nav></body></html>
